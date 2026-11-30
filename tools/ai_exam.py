@@ -60,34 +60,99 @@ PART_PREFIX = {
 
 # ------------------------------------------------------------------ Gemini
 
-def gemini(system, prompt, max_tokens=8192):
+class GeminiError(Exception):
+    pass
+
+
+def report(level, msg):
+    """In ra log; trên GitHub Actions còn hiện thành chú thích (annotation)."""
+    print(msg, file=sys.stderr)
+    if os.environ.get('GITHUB_ACTIONS'):
+        one_line = str(msg).replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+        print(f'::{level}::{one_line}')
+
+
+_MODEL = None
+
+
+def _post(url, key, body):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method='POST', headers={
+        'content-type': 'application/json', 'x-goog-api-key': key,
+    })
+    with urllib.request.urlopen(req, timeout=240) as r:
+        return json.load(r)
+
+
+def _pick_model(base, key, wanted):
+    """Mô hình trong cấu hình không có -> chọn mô hình "flash" mới nhất mà key dùng được."""
+    req = urllib.request.Request(f'{base}/models?pageSize=200', headers={'x-goog-api-key': key})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        models = json.load(r).get('models', [])
+    names = [m['name'].split('/')[-1] for m in models
+             if 'generateContent' in m.get('supportedGenerationMethods', [])]
+    flash = [n for n in names if 'flash' in n and 'lite' not in n and 'image' not in n
+             and 'tts' not in n and 'live' not in n and 'audio' not in n]
+    pool = flash or names
+    if not pool:
+        raise GeminiError('Key không dùng được mô hình Gemini nào.')
+    def ver(n):
+        m = re.search(r'(\d+(?:\.\d+)?)', n)
+        return (float(m.group(1)) if m else 0, 'preview' not in n and 'exp' not in n, -len(n))
+    best = sorted(pool, key=ver)[-1]
+    report('warning', f'Không có mô hình "{wanted}" → dùng "{best}". '
+                      f'Sửa "model" trong ai-config.json thành "{best}" để hết cảnh báo này.')
+    return best
+
+
+def gemini(system, prompt, max_tokens=16384):
+    global _MODEL
     key = os.environ.get('GEMINI_API_KEY', '').strip()
     if not key:
-        sys.exit('Thiếu GEMINI_API_KEY (thêm vào Settings → Secrets → Actions của repo).')
-    model = os.environ.get('GEMINI_MODEL', '').strip() or CONFIG.get('model') or 'gemini-3.8-flash'
+        raise GeminiError('Thiếu GEMINI_API_KEY (Settings → Secrets and variables → Actions).')
     base = os.environ.get('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta')
-    url = f'{base}/models/{model}:generateContent'
-    body = json.dumps({
+    if _MODEL is None:
+        _MODEL = os.environ.get('GEMINI_MODEL', '').strip() or CONFIG.get('model') or 'gemini-3.8-flash'
+    body = {
         'systemInstruction': {'parts': [{'text': system}]},
         'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
         'generationConfig': {
             'maxOutputTokens': max_tokens,
             'responseMimeType': 'application/json',
             'temperature': 0.9,
+            # Bớt "suy nghĩ" để dành chỗ cho nội dung đề (mô hình cũ không nhận -> bỏ).
+            'thinkingConfig': {'thinkingLevel': 'low'},
         },
-    }).encode()
-    req = urllib.request.Request(url, data=body, method='POST', headers={
-        'content-type': 'application/json', 'x-goog-api-key': key,
-    })
-    try:
-        with urllib.request.urlopen(req, timeout=180) as r:
-            data = json.load(r)
-    except urllib.error.HTTPError as e:
-        sys.exit(f'Gemini lỗi {e.code}: {e.read().decode()[:400]}')
-    parts = data['candidates'][0]['content']['parts']
+    }
+    for attempt in range(4):
+        url = f'{base}/models/{_MODEL}:generateContent'
+        try:
+            data = _post(url, key, body)
+            break
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors='replace')[:500]
+            if e.code == 404 and attempt < 3:
+                _MODEL = _pick_model(base, key, _MODEL)
+                continue
+            if e.code == 400 and 'think' in detail.lower() and 'thinkingConfig' in body['generationConfig']:
+                body['generationConfig'].pop('thinkingConfig')
+                continue
+            if e.code == 429:
+                raise GeminiError(f'Gemini báo hết hạn mức miễn phí (429). Thử lại sau. {detail}')
+            if e.code in (401, 403):
+                raise GeminiError(f'GEMINI_API_KEY sai hoặc chưa bật Gemini API ({e.code}). {detail}')
+            raise GeminiError(f'Gemini lỗi {e.code}: {detail}')
+    else:
+        raise GeminiError('Không gọi được Gemini.')
+    cand = (data.get('candidates') or [{}])[0]
+    parts = (cand.get('content') or {}).get('parts') or []
     text = ''.join(p.get('text', '') for p in parts if not p.get('thought'))
     start, end = text.find('{'), text.rfind('}')
-    return json.loads(text[start:end + 1])
+    if start < 0 or end <= start:
+        raise ValueError(f"AI không trả về JSON (finishReason={cand.get('finishReason')})")
+    try:
+        return json.loads(text[start:end + 1])
+    except json.JSONDecodeError as e:
+        raise ValueError(f"JSON của AI bị lỗi/cụt (finishReason={cand.get('finishReason')}): {e}")
 
 
 def generate(topic, level):
@@ -260,8 +325,11 @@ def main():
                 exam, fixed, dropped = verify(exam)
                 validate(exam)
                 break
-            except (ValueError, KeyError, TypeError, json.JSONDecodeError) as e:
-                print(f'  Lần {attempt + 1} chưa đạt: {e}', file=sys.stderr)
+            except GeminiError as e:
+                report('error', str(e))
+                sys.exit(1)
+            except (ValueError, KeyError, TypeError, IndexError, json.JSONDecodeError) as e:
+                report('warning', f'Đề {topic}/{level}, lần {attempt + 1} chưa đạt: {e}')
                 exam = None
         if exam is None:
             continue
@@ -269,9 +337,12 @@ def main():
         with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:
             f.write(to_markdown(exam))
         made += 1
-        print(f'✓ {name}: {exam["title"]} ({topic}, {level}) — AI sửa {fixed}, bỏ {dropped} câu')
+        report('notice', f'✓ {name}: {exam["title"]} ({topic}, {level}) — AI sửa {fixed}, bỏ {dropped} câu')
     if made == 0:
-        sys.exit('Không tạo được đề nào.')
+        report('error', 'Không tạo được đề nào (xem các cảnh báo phía trên).')
+        sys.exit(1)
+    if os.environ.get('GITHUB_ACTIONS'):
+        print(f'::notice::Đã tạo {made} đề mới.')
 
 
 if __name__ == '__main__':
