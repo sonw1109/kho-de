@@ -6,6 +6,12 @@ name: AI soạn đề mỗi ngày
 on:
   schedule:
     - cron: "0 23 * * *" # 23:00 UTC = 6:00 sáng giờ Việt Nam
+  push: # sửa script / cấu hình -> chạy thử ngay (đề AI tạo ra không kích hoạt lại)
+    branches: [main]
+    paths:
+      - ai-config.json
+      - tools/ai_exam.py
+      - .github/workflows/ai-exams.yml
   workflow_dispatch: # bấm "Run workflow" để tạo đề ngay
     inputs:
       count:
