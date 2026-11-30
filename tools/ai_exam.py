@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -83,7 +84,7 @@ def _post(url, key, body):
         return json.load(r)
 
 
-def _pick_model(base, key, wanted):
+def _pick_model(base, key, wanted, avoid=()):
     """Mô hình trong cấu hình không có -> chọn mô hình "flash" mới nhất mà key dùng được."""
     req = urllib.request.Request(f'{base}/models?pageSize=200', headers={'x-goog-api-key': key})
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -92,15 +93,16 @@ def _pick_model(base, key, wanted):
              if 'generateContent' in m.get('supportedGenerationMethods', [])]
     flash = [n for n in names if 'flash' in n and 'lite' not in n and 'image' not in n
              and 'tts' not in n and 'live' not in n and 'audio' not in n]
-    pool = flash or names
+    pool = [n for n in (flash or names) if n not in avoid] or flash or names
     if not pool:
         raise GeminiError('Key không dùng được mô hình Gemini nào.')
     def ver(n):
         m = re.search(r'(\d+(?:\.\d+)?)', n)
         return (float(m.group(1)) if m else 0, 'preview' not in n and 'exp' not in n, -len(n))
     best = sorted(pool, key=ver)[-1]
-    report('warning', f'Không có mô hình "{wanted}" → dùng "{best}". '
-                      f'Sửa "model" trong ai-config.json thành "{best}" để hết cảnh báo này.')
+    if not avoid:
+        report('warning', f'Không có mô hình "{wanted}" → dùng "{best}". '
+                          f'Sửa "model" trong ai-config.json thành "{best}" để hết cảnh báo này.')
     return best
 
 
@@ -123,7 +125,9 @@ def gemini(system, prompt, max_tokens=16384):
             'thinkingConfig': {'thinkingLevel': 'low'},
         },
     }
-    for attempt in range(4):
+    busy = 0
+    tried = set()
+    for attempt in range(10):
         url = f'{base}/models/{_MODEL}:generateContent'
         try:
             data = _post(url, key, body)
@@ -133,6 +137,25 @@ def gemini(system, prompt, max_tokens=16384):
             if e.code == 404 and attempt < 3:
                 _MODEL = _pick_model(base, key, _MODEL)
                 continue
+            if e.code in (500, 502, 503, 504):
+                # Máy chủ Gemini quá tải tạm thời: chờ rồi thử lại; vẫn lỗi thì đổi mô hình.
+                busy += 1
+                if busy <= 3:
+                    wait = int(os.environ.get('GEMINI_RETRY_WAIT', '20')) * busy
+                    report('warning', f'Gemini ({_MODEL}) đang quá tải ({e.code}), thử lại sau {wait} giây…')
+                    time.sleep(wait)
+                    continue
+                tried.add(_MODEL)
+                try:
+                    nxt = _pick_model(base, key, _MODEL, avoid=tried)
+                except Exception:
+                    nxt = None
+                if nxt and nxt not in tried:
+                    report('warning', f'{_MODEL} vẫn quá tải → chuyển sang {nxt}.')
+                    _MODEL, busy = nxt, 0
+                    continue
+                raise GeminiError(f'Gemini đang quá tải ({e.code}), đã thử lại nhiều lần. '
+                                  'Lịch chạy ngày mai sẽ tự thử lại.')
             if e.code == 400 and 'think' in detail.lower() and 'thinkingConfig' in body['generationConfig']:
                 body['generationConfig'].pop('thinkingConfig')
                 continue
