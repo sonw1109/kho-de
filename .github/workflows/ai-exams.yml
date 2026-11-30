@@ -5,7 +5,9 @@ name: AI soạn đề mỗi ngày
 
 on:
   schedule:
-    - cron: "0 23 * * *" # 23:00 UTC = 6:00 sáng giờ Việt Nam
+    # 6h, 9h, 12h, 15h giờ Việt Nam (UTC+7). Hôm nay có đề rồi thì các lần sau bỏ qua
+    # -> Gemini quá tải lúc sáng vẫn còn cơ hội trong ngày.
+    - cron: "0 23,2,5,8 * * *"
   push: # sửa script / cấu hình -> chạy thử ngay (đề AI tạo ra không kích hoạt lại)
     branches: [main]
     paths:

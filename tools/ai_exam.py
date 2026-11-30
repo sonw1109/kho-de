@@ -74,6 +74,7 @@ def report(level, msg):
 
 
 _MODEL = None
+_CANDIDATES = None
 
 
 def _post(url, key, body):
@@ -84,26 +85,34 @@ def _post(url, key, body):
         return json.load(r)
 
 
-def _pick_model(base, key, wanted, avoid=()):
-    """Mô hình trong cấu hình không có -> chọn mô hình "flash" mới nhất mà key dùng được."""
-    req = urllib.request.Request(f'{base}/models?pageSize=200', headers={'x-goog-api-key': key})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        models = json.load(r).get('models', [])
-    names = [m['name'].split('/')[-1] for m in models
-             if 'generateContent' in m.get('supportedGenerationMethods', [])]
-    flash = [n for n in names if 'flash' in n and 'lite' not in n and 'image' not in n
-             and 'tts' not in n and 'live' not in n and 'audio' not in n]
-    pool = [n for n in (flash or names) if n not in avoid] or flash or names
-    if not pool:
-        raise GeminiError('Key không dùng được mô hình Gemini nào.')
-    def ver(n):
-        m = re.search(r'(\d+(?:\.\d+)?)', n)
-        return (float(m.group(1)) if m else 0, 'preview' not in n and 'exp' not in n, -len(n))
-    best = sorted(pool, key=ver)[-1]
-    if not avoid:
-        report('warning', f'Không có mô hình "{wanted}" → dùng "{best}". '
-                          f'Sửa "model" trong ai-config.json thành "{best}" để hết cảnh báo này.')
-    return best
+def _ver(n):
+    m = re.search(r'(\d+(?:\.\d+)?)', n)
+    return (float(m.group(1)) if m else 0, 'preview' not in n and 'exp' not in n)
+
+
+def _candidates(base, key, wanted):
+    """Thứ tự thử: mô hình trong cấu hình -> các bản flash (mới -> cũ)
+    -> các bản flash-lite (thường còn chỗ khi bản chính quá tải)."""
+    order = [wanted]
+    try:
+        req = urllib.request.Request(f'{base}/models?pageSize=200', headers={'x-goog-api-key': key})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            models = json.load(r).get('models', [])
+        names = [m['name'].split('/')[-1] for m in models
+                 if 'generateContent' in m.get('supportedGenerationMethods', [])]
+        ok = [n for n in names if 'flash' in n and not any(
+            x in n for x in ('image', 'tts', 'live', 'audio', 'thinking', 'exp'))]
+        flash = sorted([n for n in ok if 'lite' not in n], key=_ver, reverse=True)
+        lite = sorted([n for n in ok if 'lite' in n], key=_ver, reverse=True)
+        order += flash + lite
+    except Exception as e:
+        report('warning', f'Không lấy được danh sách mô hình: {e}')
+    seen, out = set(), []
+    for n in order:
+        if n and n not in seen:
+            seen.add(n)
+            out.append(n)
+    return out
 
 
 def gemini(system, prompt, max_tokens=16384):
@@ -125,47 +134,43 @@ def gemini(system, prompt, max_tokens=16384):
             'thinkingConfig': {'thinkingLevel': 'low'},
         },
     }
-    busy = 0
-    tried = set()
-    for attempt in range(10):
-        url = f'{base}/models/{_MODEL}:generateContent'
-        try:
-            data = _post(url, key, body)
+    global _CANDIDATES
+    if _CANDIDATES is None:
+        _CANDIDATES = _candidates(base, key, _MODEL)
+    wait0 = float(os.environ.get('GEMINI_RETRY_WAIT', '15'))
+    data, last = None, ''
+    for model in [_MODEL] + [m for m in _CANDIDATES if m != _MODEL]:
+        for tryno in range(2):  # mỗi mô hình thử tối đa 2 lần
+            try:
+                data = _post(f'{base}/models/{model}:generateContent', key, body)
+                break
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode(errors='replace')[:400]
+                last = f'{model}: {e.code}'
+                if e.code == 400 and 'think' in detail.lower() and 'thinkingConfig' in body['generationConfig']:
+                    body['generationConfig'].pop('thinkingConfig')
+                    continue
+                if e.code in (401, 403):
+                    raise GeminiError(f'GEMINI_API_KEY sai hoặc chưa bật Gemini API ({e.code}). {detail}')
+                if e.code in (500, 502, 503, 504) and tryno == 0:
+                    report('warning', f'{model} đang quá tải ({e.code}), thử lại sau {wait0:.0f} giây…')
+                    time.sleep(wait0)
+                    continue
+                # 404 (không có), 429 (hết lượt của mô hình này), quá tải lần 2 -> mô hình khác
+                report('warning', f'{model}: lỗi {e.code} → thử mô hình khác.')
+                break
+            except (urllib.error.URLError, TimeoutError) as e:
+                last = f'{model}: {e}'
+                report('warning', f'{model}: mạng lỗi ({e}) → thử mô hình khác.')
+                break
+        if data is not None:
+            if model != _MODEL:
+                report('notice', f'Dùng mô hình {model} (mô hình chính đang bận).')
+            _MODEL = model
             break
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors='replace')[:500]
-            if e.code == 404 and attempt < 3:
-                _MODEL = _pick_model(base, key, _MODEL)
-                continue
-            if e.code in (500, 502, 503, 504):
-                # Máy chủ Gemini quá tải tạm thời: chờ rồi thử lại; vẫn lỗi thì đổi mô hình.
-                busy += 1
-                if busy <= 3:
-                    wait = int(os.environ.get('GEMINI_RETRY_WAIT', '20')) * busy
-                    report('warning', f'Gemini ({_MODEL}) đang quá tải ({e.code}), thử lại sau {wait} giây…')
-                    time.sleep(wait)
-                    continue
-                tried.add(_MODEL)
-                try:
-                    nxt = _pick_model(base, key, _MODEL, avoid=tried)
-                except Exception:
-                    nxt = None
-                if nxt and nxt not in tried:
-                    report('warning', f'{_MODEL} vẫn quá tải → chuyển sang {nxt}.')
-                    _MODEL, busy = nxt, 0
-                    continue
-                raise GeminiError(f'Gemini đang quá tải ({e.code}), đã thử lại nhiều lần. '
-                                  'Lịch chạy ngày mai sẽ tự thử lại.')
-            if e.code == 400 and 'think' in detail.lower() and 'thinkingConfig' in body['generationConfig']:
-                body['generationConfig'].pop('thinkingConfig')
-                continue
-            if e.code == 429:
-                raise GeminiError(f'Gemini báo hết hạn mức miễn phí (429). Thử lại sau. {detail}')
-            if e.code in (401, 403):
-                raise GeminiError(f'GEMINI_API_KEY sai hoặc chưa bật Gemini API ({e.code}). {detail}')
-            raise GeminiError(f'Gemini lỗi {e.code}: {detail}')
-    else:
-        raise GeminiError('Không gọi được Gemini.')
+    if data is None:
+        raise GeminiError(f'Mọi mô hình Gemini đều đang bận hoặc hết lượt (lần cuối: {last}). '
+                          'Lịch chạy sau sẽ tự thử lại.')
     cand = (data.get('candidates') or [{}])[0]
     parts = (cand.get('content') or {}).get('parts') or []
     text = ''.join(p.get('text', '') for p in parts if not p.get('thought'))
@@ -333,6 +338,12 @@ def main():
         print(path)
         return
 
+    # Lịch chạy nhiều lần/ngày để chống Gemini quá tải: hôm nay có đề rồi thì thôi.
+    if os.environ.get('GITHUB_EVENT_NAME') == 'schedule':
+        prefix = f'ai-{now:%Y-%m-%d}-'
+        if any(f.startswith(prefix) for f in os.listdir(out_dir)):
+            report('notice', 'Hôm nay đã có đề mới, bỏ qua lần chạy này.')
+            return
     count = a.count or int(CONFIG.get('de_moi_ngay', 1))
     topics = [a.topic] if a.topic else (CONFIG.get('chu_de') or list(TOPICS))
     levels = [a.level] if a.level else (CONFIG.get('trinh_do') or ['B1'])
