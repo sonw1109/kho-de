@@ -1,0 +1,60 @@
+# AI soạn đề mới mỗi ngày và lưu vào kho (exams/ hoặc cho-duyet/).
+# Cần: Settings → Secrets and variables → Actions → New repository secret
+#   GEMINI_API_KEY = key Gemini của bạn
+name: AI soạn đề mỗi ngày
+
+on:
+  schedule:
+    - cron: "0 23 * * *" # 23:00 UTC = 6:00 sáng giờ Việt Nam
+  workflow_dispatch: # bấm "Run workflow" để tạo đề ngay
+    inputs:
+      count:
+        description: "Số đề"
+        default: "1"
+      topic:
+        description: "Chủ đề (để trống = xoay vòng): email, meeting, phone, customer, interview, presentation, smalltalk, negotiation"
+        default: ""
+      level:
+        description: "Trình độ (để trống = theo ai-config.json): A2 / B1 / B2"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-exams
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: AI soạn đề
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.count }}" ]; then ARGS="$ARGS --count ${{ inputs.count }}"; fi
+          if [ -n "${{ inputs.topic }}" ]; then ARGS="$ARGS --topic ${{ inputs.topic }}"; fi
+          if [ -n "${{ inputs.level }}" ]; then ARGS="$ARGS --level ${{ inputs.level }}"; fi
+          python3 tools/ai_exam.py $ARGS
+
+      - name: Lưu đề vào repo
+        run: |
+          git config user.name "lingo-daily-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exams cho-duyet 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Không có đề mới."
+          else
+            git commit -m "AI: thêm đề mới $(date -u +%F)"
+            git push
+          fi

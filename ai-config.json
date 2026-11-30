@@ -1,0 +1,7 @@
+{
+  "de_moi_ngay": 1,
+  "trinh_do": ["B1"],
+  "chu_de": ["email", "meeting", "phone", "customer", "interview", "presentation", "smalltalk", "negotiation"],
+  "duyet_truoc": false,
+  "model": "gemini-3.8-flash"
+}
