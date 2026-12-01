@@ -1,0 +1,793 @@
+{
+ "id": "ai-toeic-mini-1796139900888",
+ "title": "TOEIC Nghe & Đọc Mini · 600+",
+ "topic": "toeic",
+ "level": "B1",
+ "minutes": 30,
+ "summary": "Đề rút gọn đủ các phần như đề thật: 47 câu, 30 phút.",
+ "source": "ai",
+ "format": "toeic",
+ "length": "mini",
+ "target": "600",
+ "sections": [
+  {
+   "type": "listening",
+   "title": "Flight Duration",
+   "script": [
+    {
+     "who": "Speaker",
+     "text": "How long is the flight to Singapore?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Choose the best response.",
+     "options": [
+      "At gate 24.",
+      "About three and a half hours.",
+      "No, it isn't very long."
+     ],
+     "answer": 1,
+     "explain": "Câu hỏi bắt đầu bằng 'How long' yêu cầu thông tin về khoảng thời gian. Phương án B cung cấp thời lượng chính xác. Phương án A trả lời cho 'Where', phương án C là câu trả lời Yes/No không phù hợp với 'How long'."
+    }
+   ],
+   "part": "Part 2 · Question-Response",
+   "directions": "Nghe một câu hỏi hoặc câu nói và 3 câu đáp (A)–(C), chọn câu đáp phù hợp nhất. Không có gì in ra, chỉ nghe.",
+   "audioOptions": true
+  },
+  {
+   "type": "listening",
+   "title": "Event Responsibility",
+   "script": [
+    {
+     "who": "Speaker",
+     "text": "Who is responsible for the table decorations?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Choose the best response.",
+     "options": [
+      "The catering manager, Ms. Thompson.",
+      "Because they look beautiful.",
+      "I'll have the steak, please."
+     ],
+     "answer": 0,
+     "explain": "Câu hỏi 'Who' yêu cầu thông tin về người. Phương án A nêu tên chức danh và tên riêng của người chịu trách nhiệm. Phương án B trả lời cho 'Why', phương án C là một lời gọi món trong nhà hàng."
+    }
+   ],
+   "part": "Part 2 · Question-Response",
+   "directions": "Nghe một câu hỏi hoặc câu nói và 3 câu đáp (A)–(C), chọn câu đáp phù hợp nhất. Không có gì in ra, chỉ nghe.",
+   "audioOptions": true
+  },
+  {
+   "type": "listening",
+   "title": "Retail Transaction",
+   "script": [
+    {
+     "who": "Speaker",
+     "text": "Would you like a receipt, or should I put it in the bag?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Choose the best response.",
+     "options": [
+      "I'd like a refund.",
+      "Please put it in the bag.",
+      "Yes, I like it."
+     ],
+     "answer": 1,
+     "explain": "Đây là câu hỏi lựa chọn (A or B). Phương án B chọn một trong hai lựa chọn được đưa ra. Phương án A sử dụng từ 'refund' có âm gần giống 'receipt' để gây nhiễu. Phương án C trả lời cho câu hỏi Yes/No."
+    }
+   ],
+   "part": "Part 2 · Question-Response",
+   "directions": "Nghe một câu hỏi hoặc câu nói và 3 câu đáp (A)–(C), chọn câu đáp phù hợp nhất. Không có gì in ra, chỉ nghe.",
+   "audioOptions": true
+  },
+  {
+   "type": "listening",
+   "title": "Facility Maintenance",
+   "script": [
+    {
+     "who": "Speaker",
+     "text": "Why is the air conditioning still turned off?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Choose the best response.",
+     "options": [
+      "The conditioner is in the bathroom.",
+      "Turn left at the corner.",
+      "Because it's being repaired today."
+     ],
+     "answer": 2,
+     "explain": "Câu hỏi 'Why' yêu cầu một lý do. Phương án C giải thích lý do thiết bị đang được sửa chữa. Phương án A sử dụng từ lặp 'conditioner'. Phương án B sử dụng từ 'turn' để gây nhầm lẫn với 'turned off'."
+    }
+   ],
+   "part": "Part 2 · Question-Response",
+   "directions": "Nghe một câu hỏi hoặc câu nói và 3 câu đáp (A)–(C), chọn câu đáp phù hợp nhất. Không có gì in ra, chỉ nghe.",
+   "audioOptions": true
+  },
+  {
+   "type": "listening",
+   "title": "Medical Appointment",
+   "script": [
+    {
+     "who": "Speaker",
+     "text": "Has the dental clinic confirmed your appointment yet?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Choose the best response.",
+     "options": [
+      "Yes, for 10 o'clock tomorrow.",
+      "I have a toothache.",
+      "No, she's the new dentist."
+     ],
+     "answer": 0,
+     "explain": "Đây là câu hỏi xác nhận (Yes/No question). Phương án A xác nhận việc đã đặt lịch hẹn vào lúc 10 giờ sáng mai. Phương án B nêu triệu chứng bệnh, phương án C trả lời về danh tính một người."
+    }
+   ],
+   "part": "Part 2 · Question-Response",
+   "directions": "Nghe một câu hỏi hoặc câu nói và 3 câu đáp (A)–(C), chọn câu đáp phù hợp nhất. Không có gì in ra, chỉ nghe.",
+   "audioOptions": true
+  },
+  {
+   "type": "listening",
+   "title": "Recruitment Rescheduling",
+   "script": [
+    {
+     "who": "Sarah",
+     "text": "James, I have some bad news about the interview with the senior developer candidate, Leo Kim, scheduled for tomorrow morning."
+    },
+    {
+     "who": "James",
+     "text": "Oh? Is there a conflict? I was really looking forward to meeting him because his portfolio is impressive."
+    },
+    {
+     "who": "Sarah",
+     "text": "He called this morning to say he's stuck in London due to flight cancellations. He won't be back until Wednesday evening."
+    },
+    {
+     "who": "James",
+     "text": "That's unfortunate. My schedule is completely full on Wednesday and Thursday with the regional sales conference."
+    },
+    {
+     "who": "Sarah",
+     "text": "Well, he's available all day Friday. How does your morning look then?"
+    },
+    {
+     "who": "James",
+     "text": "Friday at 10:00 AM works. Can you send him the updated calendar invite and book Conference Room B?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why is the interview being rescheduled?",
+     "options": [
+      "The candidate has a family emergency.",
+      "The office will be closed for a conference.",
+      "The candidate is experiencing travel delays.",
+      "The position has already been filled."
+     ],
+     "answer": 2,
+     "explain": "Sarah giải thích rằng ứng viên Leo Kim bị kẹt ở London do các chuyến bay bị hủy (stuck in London due to flight cancellations)."
+    },
+    {
+     "q": "What will the man be doing on Wednesday and Thursday?",
+     "options": [
+      "Attending a sales conference",
+      "Interviewing other developers",
+      "Traveling to London",
+      "Reviewing a portfolio"
+     ],
+     "answer": 0,
+     "explain": "James nói rằng lịch trình của anh ấy kín chỗ vào thứ Tư và thứ Năm vì hội nghị bán hàng khu vực (regional sales conference)."
+    },
+    {
+     "q": "What will the woman probably do next?",
+     "options": [
+      "Call the airline for a refund",
+      "Check the man's portfolio",
+      "Reserve a meeting room",
+      "Post a new job advertisement"
+     ],
+     "answer": 2,
+     "explain": "James yêu cầu Sarah gửi lời mời cập nhật và đặt Phòng họp B (book Conference Room B)."
+    }
+   ],
+   "part": "Part 3 · Conversations",
+   "directions": "Nghe hội thoại giữa 2–3 người ở nơi làm việc, trả lời 3 câu hỏi cho mỗi hội thoại."
+  },
+  {
+   "type": "listening",
+   "title": "Software Access Trouble",
+   "script": [
+    {
+     "who": "Mark",
+     "text": "Hi Elena, I'm trying to log into the new project management tool, 'ApexTask', but it says my credentials aren't recognized."
+    },
+    {
+     "who": "Elena",
+     "text": "Hmm, that's strange. Did you receive the activation email that was sent out to the marketing department yesterday?"
+    },
+    {
+     "who": "Mark",
+     "text": "I saw it, but I thought it was just a manual or a guide. I didn't realize I had to click a link to verify my account first."
+    },
+    {
+     "who": "Elena",
+     "text": "Yes, the link expires after 24 hours. Let me check the system... oh, it looks like your access window has closed."
+    },
+    {
+     "who": "Mark",
+     "text": "I really need to upload my budget proposal by noon today. Is there a quick fix for this?"
+    },
+    {
+     "who": "Elena",
+     "text": "Don't worry. I'll trigger a password reset and a new activation link for you right now. Check your inbox in two minutes."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What problem does the man describe?",
+     "options": [
+      "He lost his password.",
+      "He cannot access a software program.",
+      "He missed a project deadline.",
+      "His computer is not turning on."
+     ],
+     "answer": 1,
+     "explain": "Mark nói rằng anh ấy đang cố gắng đăng nhập vào công cụ quản lý dự án 'ApexTask' nhưng thông tin đăng nhập không được nhận diện (credentials aren't recognized)."
+    },
+    {
+     "q": "Why did the man ignore the email yesterday?",
+     "options": [
+      "He was too busy with a proposal.",
+      "It was sent to the wrong department.",
+      "He thought it contained only instructional material.",
+      "His inbox was already full."
+     ],
+     "answer": 2,
+     "explain": "Mark thừa nhận anh ấy tưởng đó chỉ là một cuốn hướng dẫn hoặc chỉ dẫn (I thought it was just a manual or a guide)."
+    },
+    {
+     "q": "What will the woman do for the man?",
+     "options": [
+      "Email him the budget proposal",
+      "Extend his project deadline",
+      "Send him a new activation link",
+      "Call the marketing department"
+     ],
+     "answer": 2,
+     "explain": "Elena nói rằng cô ấy sẽ kích hoạt đặt lại mật khẩu và gửi một liên kết kích hoạt mới (a new activation link)."
+    }
+   ],
+   "part": "Part 3 · Conversations",
+   "directions": "Nghe hội thoại giữa 2–3 người ở nơi làm việc, trả lời 3 câu hỏi cho mỗi hội thoại."
+  },
+  {
+   "type": "listening",
+   "title": "Graphic Design Feedback",
+   "script": [
+    {
+     "who": "David",
+     "text": "Chloe, I've finished the first draft of the summer travel brochure. I've just sent the PDF to your email."
+    },
+    {
+     "who": "Chloe",
+     "text": "Thanks, David. I'm looking at it now. The layout is very clean, but I think the font size on the pricing page is a bit too small for our target audience."
+    },
+    {
+     "who": "David",
+     "text": "I see what you mean. I can increase that and move the photos slightly to make more room for the text."
+    },
+    {
+     "who": "Chloe",
+     "text": "Great. Also, we decided to change the main cover image. The director wants to use a photo of the new resort in Bali instead of the cruise ship."
+    },
+    {
+     "who": "David",
+     "text": "No problem. I have high-resolution shots of the Bali resort in the shared folder. I'll swap those out now."
+    },
+    {
+     "who": "Chloe",
+     "text": "Excellent. Can you have the second version ready by the end of the day? We need to send it to the printer tomorrow."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is the purpose of the conversation?",
+     "options": [
+      "To plan a vacation to Bali",
+      "To review a promotional document",
+      "To discuss a printing budget",
+      "To interview a new graphic designer"
+     ],
+     "answer": 1,
+     "explain": "David và Chloe đang thảo luận về bản thảo đầu tiên của tập san du lịch mùa hè (first draft of the summer travel brochure)."
+    },
+    {
+     "q": "What specific change does the woman request for the pricing page?",
+     "options": [
+      "Removing the price list",
+      "Adding more photos",
+      "Adjusting the text size",
+      "Changing the background color"
+     ],
+     "answer": 2,
+     "explain": "Chloe nhận xét rằng kích thước phông chữ ở trang giá cả hơi nhỏ (font size on the pricing page is a bit too small)."
+    },
+    {
+     "q": "What will the man do next?",
+     "options": [
+      "Take new photos of a resort",
+      "Replace the cover image",
+      "Contact a printing company",
+      "Search for a cruise ship photo"
+     ],
+     "answer": 1,
+     "explain": "David nói rằng anh ấy sẽ thay đổi ảnh bìa (I'll swap those out now) sang ảnh khu nghỉ dưỡng ở Bali."
+    }
+   ],
+   "part": "Part 3 · Conversations",
+   "directions": "Nghe hội thoại giữa 2–3 người ở nơi làm việc, trả lời 3 câu hỏi cho mỗi hội thoại."
+  },
+  {
+   "type": "listening",
+   "title": "Radio Advertisement",
+   "script": [
+    {
+     "who": "Speaker",
+     "text": "Are you ready to explore the mysteries of the deep universe without leaving your city?"
+    },
+    {
+     "who": "Speaker",
+     "text": "Starting this Saturday, the Starview Science Center is proud to present 'Cosmos & Beyond,' a brand-new interactive exhibition featuring high-definition images from the latest space telescopes."
+    },
+    {
+     "who": "Speaker",
+     "text": "Visitors can experience a simulated Mars landing or walk through a life-sized model of the International Space Station."
+    },
+    {
+     "who": "Speaker",
+     "text": "Because we expect large crowds during the opening weekend, we highly recommend booking your tickets in advance through our official website to avoid long queues at the entrance."
+    },
+    {
+     "who": "Speaker",
+     "text": "Also, please note that the museum will extend its operating hours until 9:00 PM for the entire first week."
+    },
+    {
+     "who": "Speaker",
+     "text": "Don't miss this chance to see the stars like never before."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is the purpose of the talk?",
+     "options": [
+      "To recruit volunteers for a project",
+      "To promote a new museum exhibition",
+      "To announce a telescope sale",
+      "To provide directions to a city center"
+     ],
+     "answer": 1,
+     "explain": "Người nói giới thiệu về 'Cosmos & Beyond', một triển lãm tương tác mới (brand-new interactive exhibition) tại Trung tâm Khoa học Starview."
+    },
+    {
+     "q": "What activity is mentioned as being available to visitors?",
+     "options": [
+      "Watching a movie about stars",
+      "Meeting a famous astronaut",
+      "Participating in a simulated landing",
+      "Building a model rocket"
+     ],
+     "answer": 2,
+     "explain": "Đoạn văn có nhắc đến việc khách tham quan có thể trải nghiệm mô phỏng hạ cánh xuống sao Hỏa (experience a simulated Mars landing)."
+    },
+    {
+     "q": "How can listeners avoid waiting in line?",
+     "options": [
+      "By arriving after 9:00 PM",
+      "By visiting during the second week",
+      "By using a side entrance",
+      "By purchasing tickets online"
+     ],
+     "answer": 3,
+     "explain": "Người nói khuyên nên đặt vé trước thông qua trang web chính thức (booking your tickets in advance through our official website) để tránh xếp hàng dài."
+    }
+   ],
+   "part": "Part 4 · Talks",
+   "directions": "Nghe một bài nói của một người (thông báo, tin nhắn thoại, quảng cáo, phát biểu), trả lời 3 câu hỏi."
+  },
+  {
+   "type": "listening",
+   "title": "Public Announcement",
+   "script": [
+    {
+     "who": "Speaker",
+     "text": "Attention all passengers waiting for the 4:15 Express to Silverton."
+    },
+    {
+     "who": "Speaker",
+     "text": "We regret to inform you that this train has been delayed by approximately twenty minutes due to an unscheduled safety inspection on the tracks ahead."
+    },
+    {
+     "who": "Speaker",
+     "text": "Additionally, the departure platform has been changed from Platform 4 to Platform 12."
+    },
+    {
+     "who": "Speaker",
+     "text": "Please make your way across the pedestrian bridge to the new platform as soon as possible."
+    },
+    {
+     "who": "Speaker",
+     "text": "For those who have already purchased premium lounge passes, these will remain valid and can be used at the Silverton station upon arrival as compensation for the inconvenience."
+    },
+    {
+     "who": "Speaker",
+     "text": "We apologize for the delay and thank you for your patience while we ensure your safety."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where most likely is the announcement being made?",
+     "options": [
+      "At an airport terminal",
+      "At a train station",
+      "At a bus stop",
+      "At a ferry port"
+     ],
+     "answer": 1,
+     "explain": "Thông báo nhắc đến 'passengers waiting for the 4:15 Express' và 'Platform', cho thấy đây là tại ga tàu hỏa."
+    },
+    {
+     "q": "Why is the service delayed?",
+     "options": [
+      "Due to severe weather conditions",
+      "Because of a mechanical failure on the engine",
+      "Because of a safety inspection",
+      "Due to a shortage of staff members"
+     ],
+     "answer": 2,
+     "explain": "Người nói cho biết tàu bị trễ do một cuộc kiểm tra an toàn không định trước trên đường ray (due to an unscheduled safety inspection on the tracks)."
+    },
+    {
+     "q": "What are the passengers instructed to do?",
+     "options": [
+      "Go to a different platform",
+      "Exchange their tickets at the counter",
+      "Wait in the premium lounge",
+      "Listen for further updates every ten minutes"
+     ],
+     "answer": 0,
+     "explain": "Hành khách được yêu cầu di chuyển qua cầu đi bộ để đến nền ga mới (make your way... to the new platform)."
+    }
+   ],
+   "part": "Part 4 · Talks",
+   "directions": "Nghe một bài nói của một người (thông báo, tin nhắn thoại, quảng cáo, phát biểu), trả lời 3 câu hỏi."
+  },
+  {
+   "type": "language",
+   "title": "Incomplete Sentences",
+   "questions": [
+    {
+     "q": "Horizon Shipping offers several delivery options ------- the customer's budget and urgency.",
+     "options": [
+      "depending on",
+      "instead of",
+      "regardless of",
+      "prior to"
+     ],
+     "answer": 0,
+     "explain": "Cụm từ 'depending on' (tùy thuộc vào) phù hợp nhất về nghĩa để kết nối các lựa chọn giao hàng với ngân sách và mức độ khẩn cấp."
+    },
+    {
+     "q": "The CFO requested a detailed ------- of the quarterly expenditures before the board meeting.",
+     "options": [
+      "analysis",
+      "analyze",
+      "analytical",
+      "analyst"
+     ],
+     "answer": 0,
+     "explain": "Sau tính từ 'detailed' cần một danh từ. 'Analysis' (sự phân tích) là danh từ phù hợp nhất trong ngữ cảnh báo cáo chi tiêu."
+    },
+    {
+     "q": "By the time the legal team arrived, the contract negotiations ------- already.",
+     "options": [
+      "will conclude",
+      "has concluded",
+      "had concluded",
+      "concludes"
+     ],
+     "answer": 2,
+     "explain": "Cấu trúc 'By the time' đi với thì quá khứ đơn (arrived) thì vế còn lại phải dùng thì quá khứ hoàn thành (had concluded) để chỉ hành động xảy ra trước đó."
+    },
+    {
+     "q": "Mr. Sato’s proposal for the green initiative was highly ------- for its cost-effectiveness.",
+     "options": [
+      "praised",
+      "ignored",
+      "warned",
+      "removed"
+     ],
+     "answer": 0,
+     "explain": "'Praised' (được khen ngợi) là lựa chọn hợp lý nhất vì đề án có tính hiệu quả về chi phí (cost-effectiveness)."
+    },
+    {
+     "q": "Employees are encouraged to manage ------- time efficiently to meet the project deadlines.",
+     "options": [
+      "them",
+      "their",
+      "theirs",
+      "themselves"
+     ],
+     "answer": 1,
+     "explain": "Cần một tính từ sở hữu 'their' để bổ nghĩa cho danh từ 'time' (thời gian của họ)."
+    },
+    {
+     "q": "------- the new software is complex, it significantly improves data accuracy.",
+     "options": [
+      "Although",
+      "Because",
+      "Despite",
+      "Unless"
+     ],
+     "answer": 0,
+     "explain": "'Although' dùng để nối hai mệnh đề có ý nghĩa tương phản (Mặc dù phần mềm phức tạp nhưng nó cải thiện độ chính xác)."
+    },
+    {
+     "q": "The marketing team worked ------- to finish the campaign before the holiday season.",
+     "options": [
+      "tire",
+      "tired",
+      "tireless",
+      "tirelessly"
+     ],
+     "answer": 3,
+     "explain": "Cần một trạng từ 'tirelessly' (một cách không mệt mỏi) để bổ nghĩa cho động từ 'worked'."
+    },
+    {
+     "q": "The recent merger will ------- the company to expand its reach into the European market.",
+     "options": [
+      "enable",
+      "provide",
+      "suggest",
+      "prevent"
+     ],
+     "answer": 0,
+     "explain": "Cấu trúc 'enable someone to do something' (cho phép/giúp ai đó làm gì) phù hợp với ngữ cảnh mở rộng thị trường."
+    },
+    {
+     "q": "All confidential documents must ------- in the shredder before the office closes.",
+     "options": [
+      "dispose",
+      "be disposed",
+      "be disposing",
+      "to dispose"
+     ],
+     "answer": 1,
+     "explain": "Câu mang nghĩa bị động: 'documents must be disposed' (các tài liệu phải được tiêu hủy/vứt bỏ)."
+    },
+    {
+     "q": "The CEO gave a ------- speech regarding the company’s vision for the next decade.",
+     "options": [
+      "persuade",
+      "persuasion",
+      "persuasive",
+      "persuasively"
+     ],
+     "answer": 2,
+     "explain": "Cần một tính từ 'persuasive' (có tính thuyết phục) để bổ nghĩa cho danh từ 'speech'."
+    }
+   ],
+   "part": "Part 5 · Incomplete Sentences",
+   "directions": "Mỗi câu thiếu một từ/cụm từ. Chọn phương án đúng để hoàn thành câu."
+  },
+  {
+   "type": "reading",
+   "title": "Notice",
+   "passage": "To all guests,\n\nPlease be advised that the Skyview Lounge (1) ------- for renovations starting next Monday, October 15. We are (2) ------- a new modern interior and an expanded menu to enhance your dining experience. (3) -------. During this period, the Garden Bistro on the ground floor will extend its operating hours to accommodate more diners. We (4) ------- apologize for any inconvenience this temporary closure may cause. Thank you for your patience while we improve our facilities. We look forward to welcoming you back to the upgraded lounge in November.",
+   "questions": [
+    {
+     "q": "Blank (1)",
+     "options": [
+      "will be closed",
+      "is closing",
+      "has closed",
+      "to close"
+     ],
+     "answer": 0,
+     "explain": "Dựa vào cụm 'starting next Monday' (bắt đầu vào thứ Hai tới), hành động đóng cửa sẽ xảy ra trong tương lai. Cấu trúc bị động 'will be closed' là phù hợp nhất."
+    },
+    {
+     "q": "Blank (2)",
+     "options": [
+      "purchasing",
+      "implementing",
+      "researching",
+      "celebrating"
+     ],
+     "answer": 1,
+     "explain": "Từ 'implementing' (triển khai/thực hiện) phù hợp nhất trong ngữ cảnh thực hiện một thiết kế nội thất mới và thực đơn mới."
+    },
+    {
+     "q": "Blank (3)",
+     "options": [
+      "The project is expected to be completed within three weeks.",
+      "Room service is no longer available after midnight.",
+      "Our staff members are required to wear formal uniforms.",
+      "Please book your tickets at the reception desk."
+     ],
+     "answer": 0,
+     "explain": "Câu 'Dự án dự kiến sẽ hoàn thành trong vòng ba tuần' liên kết chặt chẽ với thông tin về việc nâng cấp và thời điểm mở cửa lại vào tháng 11 được đề cập ở cuối bài."
+    },
+    {
+     "q": "Blank (4)",
+     "options": [
+      "hardly",
+      "sincerely",
+      "nearly",
+      "rarely"
+     ],
+     "answer": 1,
+     "explain": "Cụm từ 'sincerely apologize' (thành thật xin lỗi) là cách diễn đạt trang trọng thường dùng trong các thông báo của doanh nghiệp khi gây ra sự bất tiện."
+    }
+   ],
+   "part": "Part 6 · Text Completion",
+   "directions": "Đọc văn bản có 4 chỗ trống, chọn từ/cụm từ/câu phù hợp cho từng chỗ trống."
+  },
+  {
+   "type": "reading",
+   "title": "Catering Service Webpage",
+   "passage": "Welcome to GreenLeaf Catering Solutions!\nWe believe that great food shouldn't come at the cost of the environment. Whether you are hosting a small corporate luncheon or a large-scale wedding, our team is dedicated to providing exquisite, locally-sourced organic meals tailored to your specific needs. \n\nUnlike traditional catering services, we operate on a strict zero-waste policy. All leftovers are donated to local food banks, and our packaging is entirely compostable. Furthermore, we offer a \"Seasonal Special\" menu that changes every three months to ensure the freshest ingredients possible. We prioritize suppliers within a 50-mile radius to reduce our carbon footprint.\n\nTo request a quote for your upcoming event, please fill out the inquiry form on our \"Contact Us\" page. We recommend booking at least three weeks in advance. Please note that for events scheduled with less than 14 days' notice, an additional rush fee will apply. We look forward to making your next gathering both delicious and sustainable.",
+   "questions": [
+    {
+     "q": "What is the primary goal of GreenLeaf Catering Solutions?",
+     "options": [
+      "To offer the lowest prices in the region",
+      "To provide eco-friendly catering services",
+      "To specialize exclusively in wedding events",
+      "To expand their business to international locations"
+     ],
+     "answer": 1,
+     "explain": "Đoạn đầu văn bản nêu rõ: \"We believe that great food shouldn't come at the cost of the environment\" và nhắc đến các dịch vụ \"sustainable\" (bền vững)."
+    },
+    {
+     "q": "According to the text, how often is the \"Seasonal Special\" menu updated?",
+     "options": [
+      "Every month",
+      "Twice a year",
+      "Every three months",
+      "Once a year"
+     ],
+     "answer": 2,
+     "explain": "Văn bản cho biết: \"we offer a 'Seasonal Special' menu that changes every three months\"."
+    },
+    {
+     "q": "What is mentioned about event bookings?",
+     "options": [
+      "A deposit is required for all corporate luncheons.",
+      "Quotations can only be requested via telephone.",
+      "They only accept bookings 14 days in advance.",
+      "A surcharge is added for last-minute requests."
+     ],
+     "answer": 3,
+     "explain": "Văn bản đề cập: \"for events scheduled with less than 14 days' notice, an additional rush fee will apply\" (phí xử lý nhanh sẽ được áp dụng cho các sự kiện đặt trước dưới 14 ngày)."
+    }
+   ],
+   "part": "Part 7 · Single Passages",
+   "directions": "Đọc văn bản (email, quảng cáo, tin nhắn…) và trả lời câu hỏi."
+  },
+  {
+   "type": "reading",
+   "title": "Internal Memorandum",
+   "passage": "MEMORANDUM\nTo: All Members\nFrom: Management, Apex Fitness Center\nDate: October 12\nSubject: New Digital Access System\n\nStarting November 1, Apex Fitness Center will transition to a digital-only access system to enhance facility security and member convenience. The physical plastic membership cards currently in use will be deactivated on October 31.\n\nMembers are requested to download the \"Apex Fit\" mobile application from the App Store or Google Play. Once registered, you will receive a unique QR code on your smartphone, which you must scan at the front entrance to enter the gym. This app also allows you to book personal training sessions and view real-time occupancy levels of the weight room. \n\nFor those who do not own a smartphone, please visit the reception desk before the end of the month. We will provide an alternative key fob for a one-time fee of $10. We appreciate your cooperation as we modernize our services to serve you better.",
+   "questions": [
+    {
+     "q": "What will happen on October 31?",
+     "options": [
+      "The gym will be closed for maintenance.",
+      "The registration for the mobile app will close.",
+      "Physical membership cards will stop working.",
+      "The price of membership will increase."
+     ],
+     "answer": 2,
+     "explain": "Văn bản nêu: \"The physical plastic membership cards currently in use will be deactivated on October 31\"."
+    },
+    {
+     "q": "Which of the following is NOT a feature of the \"Apex Fit\" app?",
+     "options": [
+      "Scanning a code for entry",
+      "Purchasing health supplements",
+      "Scheduling training sessions",
+      "Checking how crowded the gym is"
+     ],
+     "answer": 1,
+     "explain": "Ứng dụng cho phép quét mã QR, đặt lịch tập (book sessions) và xem mức độ lấp đầy (occupancy levels). Việc mua thực phẩm bổ sung (supplements) không được nhắc đến."
+    },
+    {
+     "q": "What can be inferred about members without smartphones?",
+     "options": [
+      "They can no longer use the fitness center.",
+      "They must pay a small fee for an alternative access method.",
+      "They will receive a free key fob if they sign up early.",
+      "They are required to purchase a smartphone by November 1."
+     ],
+     "answer": 1,
+     "explain": "Văn bản cho biết những người không có smartphone có thể nhận thẻ từ (key fob) thay thế với mức phí một lần là $10 (\"alternative key fob for a one-time fee of $10\")."
+    }
+   ],
+   "part": "Part 7 · Single Passages",
+   "directions": "Đọc văn bản (email, quảng cáo, tin nhắn…) và trả lời câu hỏi."
+  },
+  {
+   "type": "reading",
+   "title": "Hotel Reservation, Email Correspondence, and Manager Response",
+   "passage": "--- Text 1: Reservation Confirmation --- \n\nBlue Horizon Inn - Online Booking Details\nConfirmation Number: BH-9921\nGuest Name: Marcus Thorne\nArrival Date: June 12\nDeparture Date: June 14\nNumber of Nights: 2\nRoom Type: Standard Double\nNightly Rate: $150.00\nTotal (Excluding Tax): $300.00\n\nCheck-in Time: 3:00 PM\nCheck-out Time: 11:00 AM\n\nCancellation Policy: Guests may cancel their reservation up to 48 hours before the scheduled arrival date without penalty. Cancellations made within 48 hours of the check-in date will be subject to a charge equal to one night's stay.\n\n--- Text 2: Email Inquiry --- \n\nFrom: Marcus Thorne <m.thorne@email.com>\nTo: Blue Horizon Inn Guest Services <frontdesk@bluehorizoninn.com>\nDate: June 5\nSubject: Modification to Booking #BH-9921\n\nDear Guest Services,\n\nI am writing to request a modification to my upcoming reservation for next week. Due to a change in the schedule for the professional development workshop I am attending in the city, I now need to arrive one day earlier. \n\nI would like to add the night of June 11 to my current booking. Could you please confirm if there is availability and let me know the additional cost? Furthermore, I noticed on your website that you offer a shuttle from the International Airport. Could you please clarify if there is a fee for this service?\n\nThank you for your assistance.\n\nSincerely,\nMarcus Thorne\n\n--- Text 3: Manager's Response --- \n\nFrom: Elena Rossi, General Manager\nTo: Marcus Thorne <m.thorne@email.com>\nDate: June 6\nSubject: Re: Modification to Booking #BH-9921\n\nDear Mr. Thorne,\n\nThank you for reaching out. I have looked into your request. Currently, all of our Standard Double rooms are fully booked for the night of June 11. However, we do have a Deluxe Suite available for that specific night at a rate of $200. The remaining two nights of your stay (June 12 and 13) will remain in the Standard Double at your original rate.\n\nPlease note that you will need to move your belongings to the Standard Double on the morning of June 12, but our housekeeping staff will be happy to assist you with the transfer. \n\nRegarding the airport shuttle, we provide a complimentary service for any guests staying for three or more consecutive nights. Since your updated itinerary now covers three nights, you qualify for the free shuttle. Please reply with your flight number and arrival time if you wish to book a pickup.\n\nBest regards,\n\nElena Rossi\nGeneral Manager, Blue Horizon Inn",
+   "questions": [
+    {
+     "q": "What is the primary purpose of Mr. Thorne's email to the hotel?",
+     "options": [
+      "To cancel his entire reservation",
+      "To request a discount for a business trip",
+      "To extend his stay by one night",
+      "To complain about the nightly room rate"
+     ],
+     "answer": 2,
+     "explain": "Trong Text 2, ông Thorne viết: 'I would like to add the night of June 11 to my current booking' (Tôi muốn thêm đêm ngày 11 tháng 6 vào đơn đặt phòng hiện tại), cho thấy mục đích là kéo dài kỳ lưu trú."
+    },
+    {
+     "q": "According to the cancellation policy in Text 1, what happens if a guest cancels 24 hours before check-in?",
+     "options": [
+      "They receive a full refund.",
+      "They are charged for one night's stay.",
+      "They must pay for the entire booking.",
+      "They are given a credit for a future stay."
+     ],
+     "answer": 1,
+     "explain": "Text 1 nêu rõ: 'Cancellations made within 48 hours of the check-in date will be subject to a charge equal to one night's stay' (Việc hủy phòng trong vòng 48 giờ trước ngày nhận phòng sẽ chịu phí tương đương một đêm nghỉ)."
+    },
+    {
+     "q": "Why does Mr. Thorne need to change his arrival date?",
+     "options": [
+      "His flight was rescheduled by the airline.",
+      "He wants to spend more time sightseeing.",
+      "A work-related event's timing was adjusted.",
+      "He found a cheaper rate for an earlier date."
+     ],
+     "answer": 2,
+     "explain": "Trong Text 2, ông Thorne giải thích: 'Due to a change in the schedule for the professional development workshop I am attending' (Do có sự thay đổi lịch trình của hội thảo phát triển chuyên môn mà tôi đang tham dự)."
+    },
+    {
+     "q": "What will Mr. Thorne likely do on the morning of June 12?",
+     "options": [
+      "Check out of the hotel early",
+      "Pay the total bill for his stay",
+      "Move from a suite to a standard room",
+      "Attend the first session of his workshop"
+     ],
+     "answer": 2,
+     "explain": "Kết hợp thông tin từ Text 3, bà Rossi thông báo rằng ngày 11 ông ở phòng Deluxe Suite và 'You will need to move your belongings to the Standard Double on the morning of June 12' (Ông sẽ cần chuyển đồ đạc sang phòng Standard Double vào sáng ngày 12 tháng 6)."
+    },
+    {
+     "q": "What is implied about the shuttle service?",
+     "options": [
+      "It is always free for all hotel guests.",
+      "It only operates from the International Airport.",
+      "Mr. Thorne would have paid for it under his original plan.",
+      "It is currently unavailable due to high demand."
+     ],
+     "answer": 2,
+     "explain": "Text 3 nói rằng dịch vụ đưa đón miễn phí cho khách ở từ 3 đêm trở lên. Đơn đặt ban đầu của ông Thorne (Text 1) chỉ có 2 đêm (12-14 tháng 6), nên nếu không thêm đêm ngày 11, ông sẽ không đủ điều kiện dùng dịch vụ miễn phí."
+    }
+   ],
+   "part": "Part 7 · Multiple Passages",
+   "directions": "Đọc 2–3 văn bản liên quan nhau, trả lời 5 câu hỏi (có câu phải kết hợp thông tin giữa các văn bản)."
+  }
+ ]
+}
