@@ -43,6 +43,18 @@ Cách tạo token (2 phút): ảnh đại diện → **Settings → Developer se
 - *Permissions → Repository permissions → Contents*: **Read and write**.
 - Bấm Generate, copy token rồi dán vào app. Token chỉ lưu (mã hoá) trên điện thoại.
 
+## Người dùng gửi đề từ app (soạn bằng ChatGPT / AI bất kỳ)
+
+Trong app → **Làm đề → Tạo đề bằng ChatGPT**: chọn chủ đề, trình độ → **Chép hướng dẫn** → dán vào ChatGPT
+(hoặc Gemini, Claude…) → dán / chọn file đề vào app → **Đăng lên kho chung** (cần đăng nhập tài khoản trong app).
+
+- App kiểm tra định dạng trước khi gửi, rồi gửi vào hàng chờ trên Firebase (không cần token GitHub).
+- `.github/workflows/nhan-de.yml` chạy **15 phút một lần**: kiểm tra lại (`tools/nhan_de.py`), lưu đề vào
+  `exams/cong-dong-<ngày>-<tên>.md` kèm dòng `người đăng: …`, báo kết quả về app cho người gửi.
+- Mỗi người tối đa 5 đề mỗi lượt. Đề cần ít nhất 3 câu trắc nghiệm.
+- Muốn gỡ một đề: xoá file trong `exams/` là xong (app tự bỏ đề đó ở lần lấy đề sau).
+- Kiểm tra một file tại máy: `python3 tools/nhan_de.py --check exams/ten-de.md`
+
 ## Thêm đề mới
 
 1. Trên GitHub, mở thư mục `exams/` → **Add file → Create new file**. Có thể làm ngay trên điện thoại bằng trình duyệt.
