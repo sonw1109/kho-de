@@ -36,12 +36,8 @@ Gợi ý: với gói miễn phí của Gemini, mỗi ngày 1–3 đề là tho�
 
 ## Tạo & đăng đề ngay từ app
 
-Trong app → **Làm đề → Kết nối GitHub**, dán link repo và một **token** chỉ có quyền ghi vào repo này. Sau đó ở mục **Tạo đề mới bằng AI**, bật **Đăng lên kho GitHub** rồi bấm **Tạo & đăng lên kho**.
-
-Cách tạo token (2 phút): ảnh đại diện → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-- *Repository access*: **Only select repositories** → chọn repo kho đề.
-- *Permissions → Repository permissions → Contents*: **Read and write**.
-- Bấm Generate, copy token rồi dán vào app. Token chỉ lưu (mã hoá) trên điện thoại.
+App không còn tự tạo đề bằng AI. Ai muốn soạn đề: xem **[HUONG-DAN-SOAN-DE.md](HUONG-DAN-SOAN-DE.md)**
+(nhờ ChatGPT soạn → chọn file trong app → Đăng lên kho chung). Không cần token GitHub.
 
 ## Người dùng gửi đề từ app (soạn bằng ChatGPT / AI bất kỳ)
 
@@ -52,7 +48,7 @@ Trong app → **Làm đề → Tạo đề bằng ChatGPT**: chọn chủ đề,
 - `.github/workflows/nhan-de.yml` chạy **15 phút một lần**: kiểm tra lại (`tools/nhan_de.py`), lưu đề vào
   `exams/cong-dong-<ngày>-<tên>.md` kèm dòng `người đăng: …`, báo kết quả về app cho người gửi.
 - Mỗi người tối đa 5 đề mỗi lượt. Đề cần ít nhất 3 câu trắc nghiệm.
-- Muốn gỡ một đề: xoá file trong `exams/` là xong (app tự bỏ đề đó ở lần lấy đề sau).
+- Muốn gỡ một đề: xoá file trong `exams/` là xong (app tự bỏ đề đó khỏi máy người dùng ở lần lấy đề sau).
 - Kiểm tra một file tại máy: `python3 tools/nhan_de.py --check exams/ten-de.md`
 
 ## Thêm đề mới
