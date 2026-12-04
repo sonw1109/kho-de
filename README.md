@@ -38,6 +38,7 @@ Gợi ý: với gói miễn phí của Gemini, mỗi ngày 1–3 đề là tho�
 
 App không còn tự tạo đề bằng AI. Ai muốn soạn đề: xem **[HUONG-DAN-SOAN-DE.md](HUONG-DAN-SOAN-DE.md)**
 (nhờ ChatGPT soạn → chọn file trong app → Đăng lên kho chung). Không cần token GitHub.
+Đề tiếng Trung (HSK): xem **[HUONG-DAN-SOAN-DE-HSK.md](HUONG-DAN-SOAN-DE-HSK.md)** (thêm dòng `ngôn ngữ: Trung`).
 
 ## Người dùng gửi đề từ app (soạn bằng ChatGPT / AI bất kỳ)
 

@@ -30,7 +30,8 @@ PARTS = [
     (('viết', 'viet', 'writing'), 'writing'),
     (('nói', 'noi', 'speaking'), 'speaking'),
 ]
-SPEAKER = re.compile(r'^([^:?+\-=#]{1,30}):\s+(.+)$')
+# Dấu hai chấm kiểu Anh ":" hoặc kiểu Trung "：" (đề HSK).
+SPEAKER = re.compile(r'^([^:：?？+\-=#]{1,30})(?::\s+|：\s*)(.+)$')
 META = re.compile(r'^([^\W\d_ ][^\W\d_ ]*(?: [^\W\d_]+){0,3}):\s*(.*)$')
 OPEN_KEYS = ('đề', 'đề bài', 'task', 'mẫu', 'bài mẫu', 'sample', 'gợi ý', 'tips')
 
@@ -79,7 +80,7 @@ def check(text):
             continue
         if sec is None:
             continue
-        if line.startswith('?'):
+        if line.startswith('?') or line.startswith('？'):
             close_q(i)
             q = {'q': line[1:].strip(), 'opts': [], 'ans': None}
             continue
