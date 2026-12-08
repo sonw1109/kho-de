@@ -17,9 +17,12 @@ concurrency:
 jobs:
   receive:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+
+      - name: Cài Pillow (nén ảnh sang .webp cho nhẹ; lỗi thì vẫn chạy tiếp)
+        run: pip install pillow || true
 
       - name: Nhận đề
         id: recv
@@ -28,6 +31,9 @@ jobs:
           FB_DB_URL: ${{ secrets.FB_DB_URL }}
           FB_BOT_EMAIL: ${{ secrets.FB_BOT_EMAIL }}
           FB_BOT_PASSWORD: ${{ secrets.FB_BOT_PASSWORD }}
+          # Dòng "Vẽ ảnh: …" trong đề: nhờ Gemini vẽ (không có key thì giữ mô tả chữ).
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
         run: python3 tools/nhan_de.py
 
       - name: Lưu đề vào repo

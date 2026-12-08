@@ -44,10 +44,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Cài Pillow (nén ảnh sang .webp cho nhẹ; lỗi thì vẫn chạy tiếp)
+        run: pip install pillow || true
+
       - name: AI soạn đề
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.count }}" ]; then ARGS="$ARGS --count ${{ inputs.count }}"; fi

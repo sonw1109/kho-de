@@ -7,7 +7,13 @@ Chạy tay trên máy:
     GEMINI_API_KEY=... python3 tools/ai_exam.py --topic interview --level B2 --count 2
     python3 tools/ai_exam.py --from-json de.json --out /tmp     # chỉ chuyển JSON -> .md (không gọi AI)
 
-Chỉ dùng thư viện có sẵn của Python 3, không cần cài thêm gì.
+Chỉ dùng thư viện có sẵn của Python 3. Có Pillow (pip install pillow) thì ảnh
+được thu nhỏ và nén sang .webp cho nhẹ; không có thì lưu nguyên ảnh Gemini trả về.
+
+Mỗi đề có một câu "nhìn ảnh" (kiểu TOEIC Part 1): Gemini vẽ ảnh, lưu vào
+exams/img/, trong đề ghi "Ảnh: img/<tên>.webp". Vẽ không được (hết lượt, mô
+hình vẽ ảnh chưa mở cho key) thì đề vẫn có ảnh ghép emoji ("Tranh: …").
+Tắt vẽ ảnh: "anh": false trong ai-config.json.
 """
 import argparse
 import datetime as dt
@@ -38,6 +44,12 @@ SCHEMA = '''
  "summary": "<1 câu tiếng Việt mô tả tình huống>",
  "minutes": 15,
  "sections": [
+  {"type":"listening","title":"Nghe: Nhìn ảnh",
+   "photo":{"prompt":"<ENGLISH, 2-3 sentences describing a realistic photo of a workplace scene related to the topic: who, doing what, which objects, where they are. Used to draw the photo>",
+            "emoji":"<3-5 emoji tả cảnh trong ảnh>",
+            "caption":"<1 câu tiếng Việt mô tả ảnh>"},
+   "script":[{"who":"Narrator","text":"(A) <câu tả ảnh tiếng Anh>"},{"who":"Narrator","text":"(B) …"},{"who":"Narrator","text":"(C) …"},{"who":"Narrator","text":"(D) …"}],
+   "questions":[{"q":"Câu nào mô tả đúng nhất bức ảnh?","options":["A","B","C","D"],"answer":<0-3>,"explain":"<tiếng Việt: vì sao câu đúng khớp ảnh, các câu sai ở đâu>"}]},
   {"type":"listening","title":"Nghe: <tình huống>",
    "script":[{"who":"<tên>","text":"<câu tiếng Anh>"}, ... 5-7 lượt],
    "questions":[{"q":"<câu hỏi tiếng Anh>","options":["A","B","C","D"],"answer":<0-3>,"explain":"<giải thích tiếng Việt, trích câu trong bài>"} x3]},
@@ -190,7 +202,11 @@ def generate(topic, level):
               f'trình độ CEFR {level}. Tình huống thực tế, tên người và công ty tự đặt, '
               'khác với các đề phổ biến. Mỗi câu trắc nghiệm có đúng 1 đáp án đúng, 3 phương án '
               'sai hợp lý; vị trí đáp án đúng thay đổi giữa các câu. Kiểm tra kỹ đáp án khớp với '
-              f'lời thoại/bài đọc. Trả về JSON đúng mẫu:\n{SCHEMA}')
+              'lời thoại/bài đọc. Phần "Nghe: Nhìn ảnh" giống TOEIC Part 1: 4 câu (A)-(D) ở '
+              'thì hiện tại tiếp diễn hoặc bị động, chỉ đúng 1 câu khớp chính xác với ảnh '
+              '(photo.prompt); 3 câu sai nhắc tới người/vật có thể có nhưng sai hành động, vị '
+              'trí hoặc đồ vật. Mọi chi tiết của câu đúng phải có trong photo.prompt. '
+              f'Trả về JSON đúng mẫu:\n{SCHEMA}')
     j = gemini(system, prompt)
     j['topic'], j['level'] = topic, level
     return j
@@ -202,6 +218,8 @@ def verify(exam):
     for si, s in enumerate(exam['sections']):
         ctx = ('\n'.join(f"{l['who']}: {l['text']}" for l in s.get('script', []))
                or s.get('passage', ''))
+        if isinstance(s.get('photo'), dict):
+            ctx = f"PHOTO SHOWS: {s['photo'].get('prompt', '')}\n{ctx}"
         for qi, q in enumerate(s.get('questions', [])):
             items.append({'id': f'{si}.{qi}', 'context': ctx, 'question': q['q'],
                           'options': q['options'], 'marked': q['answer']})
@@ -233,6 +251,110 @@ def verify(exam):
         if 'questions' in s:
             s['questions'] = keep
     return exam, fixed, dropped
+
+
+# ------------------------------------------------------------- vẽ ảnh
+
+_IMG_MODELS = None
+
+
+def _image_models(base, key):
+    """Mô hình Gemini vẽ được ảnh (tên có "image"), mới -> cũ, bản flash trước."""
+    wanted = os.environ.get('GEMINI_IMAGE_MODEL', '').strip() or CONFIG.get('model_anh', '')
+    out = [wanted] if wanted else []
+    try:
+        req = urllib.request.Request(f'{base}/models?pageSize=200', headers={'x-goog-api-key': key})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            models = json.load(r).get('models', [])
+        names = [m['name'].split('/')[-1] for m in models
+                 if 'generateContent' in m.get('supportedGenerationMethods', [])
+                 and 'image' in m['name'] and 'gemini' in m['name']]
+        names.sort(key=lambda n: (_ver(n), 'flash' in n), reverse=True)
+        out += names
+    except Exception as e:
+        report('warning', f'Không lấy được danh sách mô hình vẽ ảnh: {e}')
+    if not out:
+        out = ['gemini-2.5-flash-image']
+    return list(dict.fromkeys(out))
+
+
+def gen_image(prompt):
+    """Nhờ Gemini vẽ ảnh. Trả về (bytes, mime) hoặc None."""
+    global _IMG_MODELS
+    key = os.environ.get('GEMINI_API_KEY', '').strip()
+    base = os.environ.get('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta')
+    if not key:
+        return None
+    if _IMG_MODELS is None:
+        _IMG_MODELS = _image_models(base, key)
+    text = ('Photorealistic photograph in the style of a TOEIC Part 1 test photo, natural light, '
+            'landscape 4:3, everyday people, no text, no letters, no logos, no watermark. '
+            f'Scene: {prompt}')
+    for model in list(_IMG_MODELS):
+        for modalities in (['IMAGE'], ['TEXT', 'IMAGE']):
+            body = {'contents': [{'role': 'user', 'parts': [{'text': text}]}],
+                    'generationConfig': {'responseModalities': modalities}}
+            try:
+                data = _post(f'{base}/models/{model}:generateContent', key, body)
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode(errors='replace')[:300]
+                if e.code == 400 and 'modalit' in detail.lower():
+                    continue  # thử kiểu yêu cầu khác
+                report('warning', f'Vẽ ảnh bằng {model}: lỗi {e.code} {detail[:160]}')
+                break
+            except (urllib.error.URLError, TimeoutError) as e:
+                report('warning', f'Vẽ ảnh bằng {model}: mạng lỗi ({e})')
+                break
+            for c in data.get('candidates') or []:
+                for part in (c.get('content') or {}).get('parts') or []:
+                    inline = part.get('inlineData') or part.get('inline_data')
+                    if inline and inline.get('data'):
+                        import base64
+                        _IMG_MODELS = [model] + [m for m in _IMG_MODELS if m != model]
+                        return base64.b64decode(inline['data']), inline.get('mimeType', 'image/png')
+            break
+    return None
+
+
+def save_image(raw, mime, folder, stem):
+    """Lưu ảnh vào <folder>/img/. Có Pillow thì thu nhỏ (rộng ≤ 960) + .webp."""
+    img_dir = os.path.join(folder, 'img')
+    os.makedirs(img_dir, exist_ok=True)
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(io.BytesIO(raw)).convert('RGB')
+        if im.width > 960:
+            im = im.resize((960, round(im.height * 960 / im.width)))
+        name = f'{stem}.webp'
+        im.save(os.path.join(img_dir, name), 'WEBP', quality=72, method=6)
+    except ImportError:
+        ext = {'image/jpeg': 'jpg', 'image/webp': 'webp'}.get(mime, 'png')
+        name = f'{stem}.{ext}'
+        with open(os.path.join(img_dir, name), 'wb') as f:
+            f.write(raw)
+    return f'img/{name}'
+
+
+def add_images(exam, folder, stem):
+    """Vẽ ảnh cho các phần có "photo"; ghi đường dẫn vào s['image']."""
+    if CONFIG.get('anh', True) is False:
+        return 0
+    made = 0
+    for i, s in enumerate(exam['sections']):
+        ph = s.get('photo')
+        if not isinstance(ph, dict) or not ph.get('prompt'):
+            continue
+        try:
+            got = gen_image(ph['prompt'])
+            if got is None:
+                report('warning', 'Chưa vẽ được ảnh → dùng ảnh ghép emoji.')
+                continue
+            s['image'] = save_image(got[0], got[1], folder, f'{stem}-{i + 1}')
+            made += 1
+        except Exception as e:  # vẽ ảnh lỗi không được làm hỏng cả đề
+            report('warning', f'Vẽ ảnh lỗi ({e}) → dùng ảnh ghép emoji.')
+    return made
 
 
 # ------------------------------------------------------------- JSON -> .md
@@ -274,6 +396,16 @@ def to_markdown(exam):
         if not title.lower().startswith(prefix.split(' ')[0].lower()):
             title = f'{prefix}: {title}'
         out += ['', f'## {title}']
+        if s.get('image'):
+            out.append(f"Ảnh: {s['image']}")
+        ph = s.get('photo') if isinstance(s.get('photo'), dict) else None
+        if ph and (ph.get('emoji') or ph.get('caption')):
+            emoji = re.sub(r'[\w|]', '', str(ph.get('emoji', ''))).strip()
+            cap = one(ph.get('caption', '')).replace('|', '/')
+            if emoji:
+                out.append(f'Tranh: {emoji}' + (f' | {cap}' if cap else ''))
+            elif cap:
+                out.append(f'Tranh: {cap}')
         if s['type'] == 'listening':
             for l in s['script']:
                 who = re.sub(r'[:?+\-=#]', '', str(l.get('who', ''))).strip() or 'Speaker'
@@ -368,10 +500,12 @@ def main():
         if exam is None:
             continue
         name = file_name(exam, now + dt.timedelta(minutes=i))
+        pics = add_images(exam, out_dir, name[:-3])
         with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:
             f.write(to_markdown(exam))
         made += 1
-        report('notice', f'✓ {name}: {exam["title"]} ({topic}, {level}) — AI sửa {fixed}, bỏ {dropped} câu')
+        report('notice', f'✓ {name}: {exam["title"]} ({topic}, {level}) — AI sửa {fixed}, bỏ {dropped} câu'
+               + (f', vẽ {pics} ảnh' if pics else ''))
     if made == 0:
         report('error', 'Không tạo được đề nào (xem các cảnh báo phía trên).')
         sys.exit(1)

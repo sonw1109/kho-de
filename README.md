@@ -15,6 +15,8 @@ Mỗi file `.md` trong thư mục `exams/` là **một đề**. Bạn tự soạ
 
 Repo đã có sẵn lịch chạy `.github/workflows/ai-exams.yml`: **6 giờ sáng mỗi ngày** GitHub nhờ Gemini soạn đề mới. AI soát lại đáp án, sửa câu sai, bỏ câu mơ hồ, rồi lưu vào `exams/`. Sáng ra mở app là có đề mới.
 
+Mỗi đề AI soạn có thêm phần **"Nghe: Nhìn ảnh"** (giống TOEIC Part 1): Gemini **vẽ một bức ảnh** công sở, lưu vào `exams/img/`. Người làm nhìn ảnh, nghe 4 câu (A)–(D) rồi chọn câu tả đúng. Nếu không vẽ được (gói miễn phí của key chưa mở mô hình vẽ ảnh, hoặc hết lượt), đề vẫn được tạo, ảnh thay bằng ảnh ghép emoji.
+
 Bật lên (một lần):
 1. Lấy Gemini key miễn phí tại https://aistudio.google.com/apikey (dùng chung key đang nhập trong app cũng được).
 2. Trong repo: **Settings → Secrets and variables → Actions → New repository secret**.
@@ -31,6 +33,8 @@ Tuỳ chỉnh trong `ai-config.json`:
 | `chu_de` | danh sách chủ đề, xoay vòng | 8 chủ đề công sở |
 | `duyet_truoc` | `true` = AI lưu vào `cho-duyet/`. Bạn đọc lại, thấy ổn thì chuyển sang `exams/` (app chỉ đọc `exams/`) | `false` |
 | `model` | mô hình Gemini | `gemini-3.8-flash` |
+| `anh` | `false` = không vẽ ảnh cho đề | `true` |
+| `model_anh` | mô hình vẽ ảnh (để trống = tự chọn bản mới nhất có chữ `image`) | tự chọn |
 
 Gợi ý: với gói miễn phí của Gemini, mỗi ngày 1–3 đề là thoải mái.
 
@@ -100,6 +104,25 @@ Gợi ý: cụm 1 | cụm 2 | cụm 3
 Mẫu: …
 Gợi ý: …
 ```
+
+### Ảnh trong đề
+
+Viết ở đầu một phần (ngay dưới dòng `## …`):
+
+```
+## Nghe: Nhìn ảnh
+Vẽ ảnh: A man is writing on a whiteboard in a meeting room.   ← robot nhờ Gemini vẽ khi đề lên kho
+Narrator: (A) The man is writing on a whiteboard.
+Narrator: (B) The man is closing the door.
+
+? Câu nào mô tả đúng nhất bức ảnh?
++ A
+- B
+```
+
+- `Ảnh: img/ten-anh.webp`: ảnh có sẵn trong `exams/img/` (hoặc link `https://…`). Nhiều ảnh A, B, C…: `Ảnh: img/a.webp | img/b.webp`.
+- `Tranh: 👩‍💼💻☕ | mô tả`: ảnh ghép emoji, không cần file ảnh.
+- Muốn ảnh vẽ được khi đăng đề từ app: Secret `GEMINI_API_KEY` phải có (dùng chung với mục AI ở trên). Chi tiết: mục "Ảnh trong đề" trong [HUONG-DAN-SOAN-DE.md](HUONG-DAN-SOAN-DE.md).
 
 - Các phần (`##`) phải bắt đầu bằng **Nghe / Đọc / Từ / Viết / Nói**. Không cần đủ cả 5 phần, và thứ tự tuỳ bạn.
 - Mỗi câu hỏi cần ít nhất 2 phương án và đúng 1 dấu `+`.

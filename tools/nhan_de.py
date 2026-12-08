@@ -33,6 +33,11 @@ PARTS = [
 # Dấu hai chấm kiểu Anh ":" hoặc kiểu Trung "：" (đề HSK).
 SPEAKER = re.compile(r'^([^:：?？+\-=#]{1,30})(?::\s+|：\s*)(.+)$')
 META = re.compile(r'^([^\W\d_ ][^\W\d_ ]*(?: [^\W\d_]+){0,3}):\s*(.*)$')
+# Dòng ảnh: "Ảnh: img/x.webp" (ảnh thật), "Tranh: 🍎 | mô tả" (ảnh ghép emoji),
+# "Vẽ ảnh: <mô tả tiếng Anh>" (robot nhờ Gemini vẽ khi nhận đề).
+PIC = re.compile(r'^(vẽ ảnh|ve anh|draw|ảnh|anh|tranh|hình|image|picture)\s*[:：]\s*(.*)$', re.I)
+DRAW = re.compile(r'^(vẽ ảnh|ve anh|draw)\s*[:：]\s*(.+)$', re.I)
+MAX_DRAW = 6
 OPEN_KEYS = ('đề', 'đề bài', 'task', 'mẫu', 'bài mẫu', 'sample', 'gợi ý', 'tips')
 
 
@@ -93,6 +98,9 @@ def check(text):
             continue
         if q is not None and (line.startswith('=') or not line):
             continue
+        # "Ảnh: img/x.webp" (ảnh thật) / "Tranh: 🍎 | mô tả" (ảnh ghép emoji).
+        if q is None and PIC.match(line):
+            continue
         if sec in ('writing', 'speaking') or not line:
             continue
         if sec == 'listening':
@@ -106,6 +114,39 @@ def check(text):
     if sections == 0:
         raise ValueError('Đề chưa có phần nào (## Nghe / ## Đọc / …)')
     return title, total
+
+
+def draw_images(body, stem):
+    """Đổi dòng "Vẽ ảnh: <mô tả>" thành ảnh do Gemini vẽ (lưu exams/img/).
+    Không vẽ được thì giữ mô tả dạng "Tranh: <mô tả>" (app hiện bằng chữ)."""
+    if not any(DRAW.match(l.strip()) for l in body.split('\n')):
+        return body, 0
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ai_exam
+    except Exception as e:
+        print('Không nạp được ai_exam:', e)
+        ai_exam = None
+    out, made, n = [], 0, 0
+    for line in body.split('\n'):
+        m = DRAW.match(line.strip())
+        if not m:
+            out.append(line)
+            continue
+        desc = m.group(2).strip().replace('|', '/')
+        n += 1
+        got = None
+        if ai_exam is not None and n <= MAX_DRAW and os.environ.get('GEMINI_API_KEY'):
+            try:
+                got = ai_exam.gen_image(desc)
+            except Exception as e:
+                print('Vẽ ảnh lỗi:', e)
+        if got:
+            rel = ai_exam.save_image(got[0], got[1], EXAMS, f'{stem}-{n}')
+            out.append(f'Ảnh: {rel}')
+            made += 1
+        out.append(f'Tranh: {desc}')
+    return '\n'.join(out), made
 
 
 def slug(s):
@@ -182,9 +223,11 @@ def main():
                 idx = next((i for i, l in enumerate(lines) if l.startswith('# ')), 0)
                 lines.insert(idx + 1, f'người đăng: {by}')
                 body = '\n'.join(lines)
+            body, pics = draw_images(body, os.path.basename(path)[:-3])
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(body)
-            status.update(ok=True, file=path, msg=f'Đã lên kho ({n} câu).')
+            status.update(ok=True, file=path,
+                          msg=f'Đã lên kho ({n} câu' + (f', {pics} ảnh' if pics else '') + ').')
             added.append(f'{path} ({by or uid[:6]})')
         except ValueError as e:
             status.update(ok=False, msg=str(e))
