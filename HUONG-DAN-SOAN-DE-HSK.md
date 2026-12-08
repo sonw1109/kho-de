@@ -79,10 +79,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & ngữ pháp / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên：câu nói" (chữ Hán giản thể, không pinyin).
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn tranh" (giống HSK phần nghe nhìn tranh): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH,
-  1–2 câu, một bức ảnh đơn giản: người / đồ vật / hành động>", rồi 1 dòng "旁白：<một câu tiếng Trung ngắn>",
-  rồi câu hỏi "? 这句话和图片一致吗？" với 2 phương án "对" và "错" (câu nói khớp ảnh thì "对" đúng).
-  Có thể lặp lại 2–3 nhóm như vậy, mỗi nhóm một "## Nghe: Nhìn tranh" riêng.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (có thể kèm pinyin).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (chữ Hán), "Gợi ý:" (cụm từ, cách nhau bằng dấu |).
@@ -97,15 +93,6 @@ trình độ: HSK 2
 thời gian: 15
 chủ đề: shopping
 mô tả: Hỏi giá, mặc cả và trả tiền khi đi mua quần áo.
-
-## Nghe: Nhìn tranh
-Vẽ ảnh: A young man is drinking a cup of tea at a small table.
-旁白：他在喝茶。
-
-? 这句话和图片一致吗？
-+ 对
-- 错
-= Ảnh: một chàng trai đang uống trà → "他在喝茶" (anh ấy đang uống trà) khớp.
 
 ## Nghe: Ở cửa hàng quần áo
 售货员：你好，你想买什么？
@@ -232,10 +219,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & ngữ pháp / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên：câu nói" (chữ Hán giản thể, không pinyin).
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn tranh" (giống HSK phần nghe nhìn tranh): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH,
-  1–2 câu, một bức ảnh đơn giản: người / đồ vật / hành động>", rồi 1 dòng "旁白：<một câu tiếng Trung ngắn>",
-  rồi câu hỏi "? 这句话和图片一致吗？" với 2 phương án "对" và "错" (câu nói khớp ảnh thì "对" đúng).
-  Có thể lặp lại 2–3 nhóm như vậy, mỗi nhóm một "## Nghe: Nhìn tranh" riêng.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (có thể kèm pinyin).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (chữ Hán), "Gợi ý:" (cụm từ, cách nhau bằng dấu |).
@@ -250,15 +233,6 @@ trình độ: HSK 2
 thời gian: 15
 chủ đề: shopping
 mô tả: Hỏi giá, mặc cả và trả tiền khi đi mua quần áo.
-
-## Nghe: Nhìn tranh
-Vẽ ảnh: A young man is drinking a cup of tea at a small table.
-旁白：他在喝茶。
-
-? 这句话和图片一致吗？
-+ 对
-- 错
-= Ảnh: một chàng trai đang uống trà → "他在喝茶" (anh ấy đang uống trà) khớp.
 
 ## Nghe: Ở cửa hàng quần áo
 售货员：你好，你想买什么？
@@ -384,10 +358,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & ngữ pháp / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên：câu nói" (chữ Hán giản thể, không pinyin).
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn tranh" (giống HSK phần nghe nhìn tranh): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH,
-  1–2 câu, một bức ảnh đơn giản: người / đồ vật / hành động>", rồi 1 dòng "旁白：<một câu tiếng Trung ngắn>",
-  rồi câu hỏi "? 这句话和图片一致吗？" với 2 phương án "对" và "错" (câu nói khớp ảnh thì "对" đúng).
-  Có thể lặp lại 2–3 nhóm như vậy, mỗi nhóm một "## Nghe: Nhìn tranh" riêng.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (có thể kèm pinyin).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (chữ Hán), "Gợi ý:" (cụm từ, cách nhau bằng dấu |).
@@ -402,15 +372,6 @@ trình độ: HSK 2
 thời gian: 15
 chủ đề: shopping
 mô tả: Hỏi giá, mặc cả và trả tiền khi đi mua quần áo.
-
-## Nghe: Nhìn tranh
-Vẽ ảnh: A young man is drinking a cup of tea at a small table.
-旁白：他在喝茶。
-
-? 这句话和图片一致吗？
-+ 对
-- 错
-= Ảnh: một chàng trai đang uống trà → "他在喝茶" (anh ấy đang uống trà) khớp.
 
 ## Nghe: Ở cửa hàng quần áo
 售货员：你好，你想买什么？
@@ -536,10 +497,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & ngữ pháp / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên：câu nói" (chữ Hán giản thể, không pinyin).
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn tranh" (giống HSK phần nghe nhìn tranh): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH,
-  1–2 câu, một bức ảnh đơn giản: người / đồ vật / hành động>", rồi 1 dòng "旁白：<một câu tiếng Trung ngắn>",
-  rồi câu hỏi "? 这句话和图片一致吗？" với 2 phương án "对" và "错" (câu nói khớp ảnh thì "对" đúng).
-  Có thể lặp lại 2–3 nhóm như vậy, mỗi nhóm một "## Nghe: Nhìn tranh" riêng.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (có thể kèm pinyin).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (chữ Hán), "Gợi ý:" (cụm từ, cách nhau bằng dấu |).
@@ -554,15 +511,6 @@ trình độ: HSK 2
 thời gian: 15
 chủ đề: shopping
 mô tả: Hỏi giá, mặc cả và trả tiền khi đi mua quần áo.
-
-## Nghe: Nhìn tranh
-Vẽ ảnh: A young man is drinking a cup of tea at a small table.
-旁白：他在喝茶。
-
-? 这句话和图片一致吗？
-+ 对
-- 错
-= Ảnh: một chàng trai đang uống trà → "他在喝茶" (anh ấy đang uống trà) khớp.
 
 ## Nghe: Ở cửa hàng quần áo
 售货员：你好，你想买什么？
@@ -689,10 +637,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & ngữ pháp / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên：câu nói" (chữ Hán giản thể, không pinyin).
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn tranh" (giống HSK phần nghe nhìn tranh): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH,
-  1–2 câu, một bức ảnh đơn giản: người / đồ vật / hành động>", rồi 1 dòng "旁白：<một câu tiếng Trung ngắn>",
-  rồi câu hỏi "? 这句话和图片一致吗？" với 2 phương án "对" và "错" (câu nói khớp ảnh thì "对" đúng).
-  Có thể lặp lại 2–3 nhóm như vậy, mỗi nhóm một "## Nghe: Nhìn tranh" riêng.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (có thể kèm pinyin).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (chữ Hán), "Gợi ý:" (cụm từ, cách nhau bằng dấu |).
@@ -707,15 +651,6 @@ trình độ: HSK 2
 thời gian: 15
 chủ đề: shopping
 mô tả: Hỏi giá, mặc cả và trả tiền khi đi mua quần áo.
-
-## Nghe: Nhìn tranh
-Vẽ ảnh: A young man is drinking a cup of tea at a small table.
-旁白：他在喝茶。
-
-? 这句话和图片一致吗？
-+ 对
-- 错
-= Ảnh: một chàng trai đang uống trà → "他在喝茶" (anh ấy đang uống trà) khớp.
 
 ## Nghe: Ở cửa hàng quần áo
 售货员：你好，你想买什么？
@@ -897,15 +832,6 @@ thời gian: 15                   ← phút
 chủ đề: shopping                ← shopping, travel, health, food, study, work, interview, smalltalk…
 mô tả: Một câu mô tả.
 
-## Nghe: Nhìn tranh
-Vẽ ảnh: A young man is drinking a cup of tea at a small table.
-旁白：他在喝茶。
-
-? 这句话和图片一致吗？
-+ 对
-- 错
-= Ảnh: một chàng trai đang uống trà → "他在喝茶" (anh ấy đang uống trà) khớp.
-
 ## Nghe: Ở cửa hàng
 售货员：你好，你想买什么？        ← "Tên：câu nói" (dấu ： kiểu Trung hoặc ": " kiểu Anh đều được)
 小明：我想买一件衣服。
@@ -940,21 +866,6 @@ Gợi ý: …
 - Dùng chữ **giản thể**. File bắt đầu bằng `_` bị bỏ qua (lưu đề soạn dở).
 
 ---
-
-### Ảnh trong đề
-
-Có 3 cách đưa ảnh vào đề. Viết dòng ảnh ở **đầu một phần** (ngay dưới dòng `## …`, trước lời thoại / bài đọc):
-
-| Dòng | Ý nghĩa |
-|---|---|
-| `Vẽ ảnh: <mô tả tiếng Anh>` | **Khuyên dùng khi nhờ ChatGPT soạn.** Khi đề lên kho, robot của kho nhờ Gemini vẽ ảnh theo mô tả rồi lưu vào `exams/img/`. Lúc làm thử trong app (trước khi đăng) chỉ thấy lời mô tả. |
-| `Ảnh: img/ten-anh.webp` | Ảnh có sẵn trong kho (tải ảnh lên thư mục `exams/img/` trên GitHub), hoặc một link ảnh `https://…`. Nhiều ảnh (tranh A, B, C… để chọn / nối): `Ảnh: img/a.webp \| img/b.webp \| img/c.webp` |
-| `Tranh: 👩‍💼💻☕ \| mô tả` | Không cần ảnh: ghép emoji thành "bức ảnh", sau dấu `\|` là lời mô tả (người làm bấm "Xem mô tả ảnh" mới thấy). |
-
-- App tải ảnh về máy một lần, sau đó mất mạng vẫn xem được. Chạm vào ảnh để phóng to.
-- Mô tả để vẽ nên cụ thể: ai, đang làm gì, đồ vật gì, ở đâu. Các câu đáp án chỉ được nhắc tới những gì có trong mô tả.
-- Robot vẽ tối đa 6 ảnh mỗi đề. Không vẽ được (Gemini hết lượt…) thì đề vẫn lên kho, ảnh được thay bằng lời mô tả.
-- Câu hỏi có 4 phương án `A`, `B`, `C`, `D` (hoặc `TRUE` / `FALSE` / `NOT GIVEN`) thì app xếp thành một hàng nút gọn.
 
 ## 8. Lỗi thường gặp
 

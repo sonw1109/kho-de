@@ -50,7 +50,7 @@ YÊU CẦU ĐỀ:
 - Chủ đề: [đàm phán lương]
 - Trình độ: [B1]   (chỉ dùng từ vựng / ngữ pháp phù hợp trình độ này)
 - Thời gian làm: [15] phút
-- Đủ 6 phần theo thứ tự: ## Nghe: Nhìn ảnh, ## Nghe, ## Đọc, ## Từ & diễn đạt, ## Viết, ## Nói
+- Đủ 5 phần theo thứ tự: ## Nghe, ## Đọc, ## Từ & diễn đạt, ## Viết, ## Nói
 - Nghe: một hội thoại công sở 6–8 lượt giữa 2 người (tên tiếng Anh hoặc Việt), rồi 3 câu hỏi.
 - Đọc: một email / thông báo / tin nhắn công việc 80–150 từ, rồi 3 câu hỏi.
 - Từ & diễn đạt: 5 câu về từ vựng, cụm từ, ngữ pháp, cách nói lịch sự nơi công sở
@@ -65,10 +65,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "trình độ: B1" (A1/A2/B1/B2/C1/C2), "thời gian: 15" (phút), "chủ đề: email", "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & diễn đạt / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên: câu nói tiếng Anh".
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn ảnh" (giống TOEIC Part 1): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH, 2–3 câu,
-  một bức ảnh chụp thật liên quan chủ đề: ai, đang làm gì, đồ vật gì, ở đâu>", rồi 4 dòng "Narrator: (A) …" đến
-  "Narrator: (D) …" (câu tả ảnh ở thì hiện tại tiếp diễn hoặc bị động; chỉ 1 câu khớp đúng ảnh, mọi chi tiết của
-  câu đúng phải có trong dòng "Vẽ ảnh"), rồi 1 câu hỏi "? Câu nào mô tả đúng nhất bức ảnh?" với 4 phương án A, B, C, D.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (trích câu trong bài làm bằng chứng).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (bài mẫu tiếng Anh, được viết nhiều dòng),
@@ -82,20 +78,6 @@ trình độ: B1
 thời gian: 15
 chủ đề: email
 mô tả: Một câu mô tả tình huống của đề.
-
-## Nghe: Nhìn ảnh
-Vẽ ảnh: A young woman in a white shirt is typing on a laptop at a wooden desk. A cup of coffee and a stack of folders are next to the laptop.
-Narrator: (A) The woman is drinking coffee.
-Narrator: (B) The woman is typing on a laptop.
-Narrator: (C) Some folders are being put on a shelf.
-Narrator: (D) The woman is talking on the phone.
-
-? Câu nào mô tả đúng nhất bức ảnh?
-- A
-+ B
-- C
-- D
-= Người phụ nữ đang gõ máy tính; cốc cà phê chỉ đặt bên cạnh, không ai uống.
 
 ## Nghe: Tên tình huống nghe
 Anna: Câu nói tiếng Anh thứ nhất.
@@ -160,10 +142,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "trình độ: B1" (A1/A2/B1/B2/C1/C2), "thời gian: 15" (phút), "chủ đề: email", "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & diễn đạt / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên: câu nói tiếng Anh".
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn ảnh" (giống TOEIC Part 1): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH, 2–3 câu,
-  một bức ảnh chụp thật liên quan chủ đề: ai, đang làm gì, đồ vật gì, ở đâu>", rồi 4 dòng "Narrator: (A) …" đến
-  "Narrator: (D) …" (câu tả ảnh ở thì hiện tại tiếp diễn hoặc bị động; chỉ 1 câu khớp đúng ảnh, mọi chi tiết của
-  câu đúng phải có trong dòng "Vẽ ảnh"), rồi 1 câu hỏi "? Câu nào mô tả đúng nhất bức ảnh?" với 4 phương án A, B, C, D.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (trích câu trong bài làm bằng chứng).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (bài mẫu tiếng Anh, được viết nhiều dòng),
@@ -177,20 +155,6 @@ trình độ: B1
 thời gian: 15
 chủ đề: email
 mô tả: Một câu mô tả tình huống của đề.
-
-## Nghe: Nhìn ảnh
-Vẽ ảnh: A young woman in a white shirt is typing on a laptop at a wooden desk. A cup of coffee and a stack of folders are next to the laptop.
-Narrator: (A) The woman is drinking coffee.
-Narrator: (B) The woman is typing on a laptop.
-Narrator: (C) Some folders are being put on a shelf.
-Narrator: (D) The woman is talking on the phone.
-
-? Câu nào mô tả đúng nhất bức ảnh?
-- A
-+ B
-- C
-- D
-= Người phụ nữ đang gõ máy tính; cốc cà phê chỉ đặt bên cạnh, không ai uống.
 
 ## Nghe: Tên tình huống nghe
 Anna: Câu nói tiếng Anh thứ nhất.
@@ -252,10 +216,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "trình độ: B1" (A1/A2/B1/B2/C1/C2), "thời gian: 15" (phút), "chủ đề: email", "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & diễn đạt / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên: câu nói tiếng Anh".
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn ảnh" (giống TOEIC Part 1): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH, 2–3 câu,
-  một bức ảnh chụp thật liên quan chủ đề: ai, đang làm gì, đồ vật gì, ở đâu>", rồi 4 dòng "Narrator: (A) …" đến
-  "Narrator: (D) …" (câu tả ảnh ở thì hiện tại tiếp diễn hoặc bị động; chỉ 1 câu khớp đúng ảnh, mọi chi tiết của
-  câu đúng phải có trong dòng "Vẽ ảnh"), rồi 1 câu hỏi "? Câu nào mô tả đúng nhất bức ảnh?" với 4 phương án A, B, C, D.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (trích câu trong bài làm bằng chứng).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (bài mẫu tiếng Anh, được viết nhiều dòng),
@@ -269,20 +229,6 @@ trình độ: B1
 thời gian: 15
 chủ đề: email
 mô tả: Một câu mô tả tình huống của đề.
-
-## Nghe: Nhìn ảnh
-Vẽ ảnh: A young woman in a white shirt is typing on a laptop at a wooden desk. A cup of coffee and a stack of folders are next to the laptop.
-Narrator: (A) The woman is drinking coffee.
-Narrator: (B) The woman is typing on a laptop.
-Narrator: (C) Some folders are being put on a shelf.
-Narrator: (D) The woman is talking on the phone.
-
-? Câu nào mô tả đúng nhất bức ảnh?
-- A
-+ B
-- C
-- D
-= Người phụ nữ đang gõ máy tính; cốc cà phê chỉ đặt bên cạnh, không ai uống.
 
 ## Nghe: Tên tình huống nghe
 Anna: Câu nói tiếng Anh thứ nhất.
@@ -342,10 +288,6 @@ QUY TẮC ĐỊNH DẠNG (bắt buộc làm đúng):
   "trình độ: B1" (A1/A2/B1/B2/C1/C2), "thời gian: 15" (phút), "chủ đề: email", "mô tả: một câu tiếng Việt".
 - Mỗi phần bắt đầu bằng dòng "## " và tên phần bắt đầu bằng Nghe / Đọc / Từ & diễn đạt / Viết / Nói.
 - Phần Nghe: mỗi lời thoại MỘT dòng dạng "Tên: câu nói tiếng Anh".
-- Phần ĐẦU TIÊN là "## Nghe: Nhìn ảnh" (giống TOEIC Part 1): dòng "Vẽ ảnh: <mô tả bằng TIẾNG ANH, 2–3 câu,
-  một bức ảnh chụp thật liên quan chủ đề: ai, đang làm gì, đồ vật gì, ở đâu>", rồi 4 dòng "Narrator: (A) …" đến
-  "Narrator: (D) …" (câu tả ảnh ở thì hiện tại tiếp diễn hoặc bị động; chỉ 1 câu khớp đúng ảnh, mọi chi tiết của
-  câu đúng phải có trong dòng "Vẽ ảnh"), rồi 1 câu hỏi "? Câu nào mô tả đúng nhất bức ảnh?" với 4 phương án A, B, C, D.
 - Câu hỏi: dòng bắt đầu bằng "? ", ngay dưới là 4 phương án, mỗi dòng bắt đầu bằng "- " (sai) hoặc "+ " (đúng),
   ĐÚNG MỘT dấu "+" mỗi câu, rồi dòng "= " giải thích bằng tiếng Việt (trích câu trong bài làm bằng chứng).
 - Phần Viết / Nói: các dòng "Đề:" (tiếng Việt), "Mẫu:" (bài mẫu tiếng Anh, được viết nhiều dòng),
@@ -359,20 +301,6 @@ trình độ: B1
 thời gian: 15
 chủ đề: email
 mô tả: Một câu mô tả tình huống của đề.
-
-## Nghe: Nhìn ảnh
-Vẽ ảnh: A young woman in a white shirt is typing on a laptop at a wooden desk. A cup of coffee and a stack of folders are next to the laptop.
-Narrator: (A) The woman is drinking coffee.
-Narrator: (B) The woman is typing on a laptop.
-Narrator: (C) Some folders are being put on a shelf.
-Narrator: (D) The woman is talking on the phone.
-
-? Câu nào mô tả đúng nhất bức ảnh?
-- A
-+ B
-- C
-- D
-= Người phụ nữ đang gõ máy tính; cốc cà phê chỉ đặt bên cạnh, không ai uống.
 
 ## Nghe: Tên tình huống nghe
 Anna: Câu nói tiếng Anh thứ nhất.
@@ -534,21 +462,6 @@ Gợi ý: …
 - File bắt đầu bằng dấu `_` (vd `_nhap.md`) bị bỏ qua — dùng để lưu đề soạn dở.
 
 ---
-
-### Ảnh trong đề
-
-Có 3 cách đưa ảnh vào đề. Viết dòng ảnh ở **đầu một phần** (ngay dưới dòng `## …`, trước lời thoại / bài đọc):
-
-| Dòng | Ý nghĩa |
-|---|---|
-| `Vẽ ảnh: <mô tả tiếng Anh>` | **Khuyên dùng khi nhờ ChatGPT soạn.** Khi đề lên kho, robot của kho nhờ Gemini vẽ ảnh theo mô tả rồi lưu vào `exams/img/`. Lúc làm thử trong app (trước khi đăng) chỉ thấy lời mô tả. |
-| `Ảnh: img/ten-anh.webp` | Ảnh có sẵn trong kho (tải ảnh lên thư mục `exams/img/` trên GitHub), hoặc một link ảnh `https://…`. Nhiều ảnh (tranh A, B, C… để chọn / nối): `Ảnh: img/a.webp \| img/b.webp \| img/c.webp` |
-| `Tranh: 👩‍💼💻☕ \| mô tả` | Không cần ảnh: ghép emoji thành "bức ảnh", sau dấu `\|` là lời mô tả (người làm bấm "Xem mô tả ảnh" mới thấy). |
-
-- App tải ảnh về máy một lần, sau đó mất mạng vẫn xem được. Chạm vào ảnh để phóng to.
-- Mô tả để vẽ nên cụ thể: ai, đang làm gì, đồ vật gì, ở đâu. Các câu đáp án chỉ được nhắc tới những gì có trong mô tả.
-- Robot vẽ tối đa 6 ảnh mỗi đề. Không vẽ được (Gemini hết lượt…) thì đề vẫn lên kho, ảnh được thay bằng lời mô tả.
-- Câu hỏi có 4 phương án `A`, `B`, `C`, `D` (hoặc `TRUE` / `FALSE` / `NOT GIVEN`) thì app xếp thành một hàng nút gọn.
 
 ## 7. Lỗi thường gặp
 
